@@ -1,0 +1,37 @@
+import { cacheLife } from "next/cache";
+import { notFound } from "next/navigation";
+
+
+export async function getPosts(page: number, limit: number) {
+  "use cache";
+  cacheLife("hours");
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/posts?page=${page}&limit=${limit}`,
+  );
+  const posts = await res.json();
+  return posts;
+}
+
+export async function getCategories() {
+  "use cache";
+  cacheLife("days");
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/categories`);
+  const categories = await res.json();
+  return categories;
+}
+
+export async function getPostBySlug(slug: string) {
+  "use cache";
+  cacheLife("hours");
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/posts/${slug}`);
+  if (res.status === 404) {
+    notFound()
+  }
+  if (!res.ok) {
+    throw new Error(`Failed to load post: ${res.status}`)
+  }
+  const post = await res.json();
+  return post;
+}
+
+

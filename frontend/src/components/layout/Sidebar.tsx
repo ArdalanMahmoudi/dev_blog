@@ -1,11 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  SiFacebook,
-  SiInstagram,
-  SiX,
-  SiYoutube,
-} from "react-icons/si";
+import { Suspense } from "react";
+import { SiFacebook, SiInstagram, SiX, SiYoutube } from "react-icons/si";
+import CategoryList from "./CategoryList";
 
 const popularPosts = [
   {
@@ -30,7 +27,7 @@ const categories = [
 
 function Sidebar() {
   return (
-    <aside className="col-span-12 w-full min-w-0 md:grid md:grid-cols-2 md:items-start md:gap-x-6 lg:col-span-4 lg:block lg:ps-4">
+    <aside className="col-span-12 lg:pl-22.5 w-full min-w-0 md:grid md:grid-cols-2 md:items-start md:gap-x-6 lg:col-span-4 lg:block lg:ps-4">
       {/* Author */}
       <div className="relative mb-10 w-full min-w-0 bg-background pt-10 text-sm sm:mb-14 sm:pt-12">
         <div className="relative border border-border bg-background p-4 sm:p-5">
@@ -49,9 +46,9 @@ function Sidebar() {
             </h3>
 
             <p className="mb-4 font-mono text-xs leading-loose text-muted-foreground min-[375px]:text-sm">
-              Self-taught developer passionate about building web
-              applications, exploring new technologies, and turning
-              ideas into practical digital experiences.
+              Self-taught developer passionate about building web applications,
+              exploring new technologies, and turning ideas into practical
+              digital experiences.
             </p>
 
             <p className="mb-4">
@@ -146,27 +143,10 @@ function Sidebar() {
           Categories
         </h3>
 
-        <ul>
-          {categories.map((category) => (
-            <li
-              key={category.name}
-              className="mb-5 list-none border-b border-border pb-5"
-            >
-              <Link
-                href={category.href}
-                className="flex min-w-0 items-center justify-between gap-4 font-mono"
-              >
-                <span className="min-w-0 wrap-break-word text-sm text-purple-700 min-[375px]:text-base">
-                  {category.name}
-                </span>
-
-                <span className="shrink-0 text-muted-foreground">
-                  ({category.count})
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {/* CategoryList */}
+        <Suspense>
+          <CategoryList/>
+        </Suspense>
       </section>
     </aside>
   );

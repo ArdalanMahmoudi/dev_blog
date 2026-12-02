@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Pagination,
   PaginationContent,
@@ -8,41 +6,45 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
-import { usePagination } from "@/hooks/usePagination";
 
-type PaginationDemoProps = {
-  posts: Parameters<typeof usePagination>[0]["posts"];
-};
-
-export function PaginationDemo({ posts }: PaginationDemoProps) {
-  const { nextPage, prevPage, currentPage } = usePagination({
-    posts,
-  });
-
+export function PaginationDemo({
+  page,
+  totalPage,
+}: {
+  page: number;
+  totalPage: number;
+}) {
   return (
     <Pagination className="md:mt-8 w-full mb-8 md:mb-0">
       <PaginationContent className="flex-wrap justify-center gap-1 sm:gap-2">
         <PaginationItem>
-          <PaginationPrevious
-            onClick={prevPage}
-            className="cursor-pointer"
-          />
+          {page <= 1 ? (
+            <span className="pr-1.5 text-sm opacity-50">Previous</span>
+          ) : (
+            <PaginationPrevious
+              href={`/?page=${page - 1}`}
+              className="cursor-pointer"
+            />
+          )}
         </PaginationItem>
+        {Array.from({ length: totalPage }, (_, idx) => {
+          const pageNumber = idx + 1;
+          return (
+            <PaginationItem key={pageNumber}>
+              <PaginationLink isActive={page === pageNumber} href={`/?page=${pageNumber}`}>{pageNumber}</PaginationLink>
+            </PaginationItem>
+          );
+        })}
 
         <PaginationItem>
-          <PaginationLink
-            isActive
-            className="border border-border"
-          >
-            {currentPage}
-          </PaginationLink>
-        </PaginationItem>
-
-        <PaginationItem>
-          <PaginationNext
-            onClick={nextPage}
-            className="cursor-pointer"
-          />
+          {page >= totalPage ? (
+            <span className="pl-1.5 text-sm opacity-50">Next</span>
+          ) : (
+            <PaginationNext
+              href={`/?page=${page + 1}`}
+              className="cursor-pointer"
+            />
+          )}
         </PaginationItem>
       </PaginationContent>
     </Pagination>

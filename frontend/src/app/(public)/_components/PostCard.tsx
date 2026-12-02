@@ -1,20 +1,22 @@
 
+import { formatDate } from "@/lib/helper";
+import { PostCardProp } from "@/types";
 import { MessagesSquare } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-function ArticleCard() {
+function PostCard({coverImage, author, publishedAt, title, slug}:PostCardProp) {
   return (
     <div className="col-span-12 min-w-0 sm:col-span-6">
       <Link
-        href="/"
+        href={`/posts/${slug}`}
         className="group relative top-0 block min-w-0 transition-all duration-300 ease-in hover:-top-1 hover:opacity-70 hover:shadow-[0_3px_50px_-2px_#0003]!"
       >
         <Image
           width={1200}
           height={800}
           className="h-auto w-full object-cover"
-          src="/images/hero-1.avif"
+          src={coverImage}
           alt="Article image"
           sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 40vw"
         />
@@ -31,13 +33,13 @@ function ArticleCard() {
                 height={60}
                 alt="Author"
               />
-              <span className="truncate">Ardalan Mahmoudi</span>
+              <span className="truncate">{author.name ?? ""}</span>
             </span>
 
             <span aria-hidden="true">•</span>
 
             {/* Date */}
-            <span className="whitespace-nowrap">Oct 7, 2026</span>
+            <span className="whitespace-nowrap ">{formatDate(publishedAt)}</span>
 
             <span aria-hidden="true">•</span>
 
@@ -49,8 +51,8 @@ function ArticleCard() {
           </div>
 
           {/* Title */}
-          <h3 className="wrap-break-word text-wrap font-heading text-lg text-foreground sm:text-xl">
-            A Quiet Morning on the Lake Shore
+          <h3 className="wrap-break-word text-wrap line-clamp-2 font-heading text-lg text-foreground sm:text-xl">
+            {title}
           </h3>
         </div>
       </Link>
@@ -58,4 +60,4 @@ function ArticleCard() {
   );
 }
 
-export default ArticleCard;
+export default PostCard;
