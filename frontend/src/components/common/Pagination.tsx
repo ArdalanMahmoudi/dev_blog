@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Pagination,
   PaginationContent,
@@ -6,6 +8,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import { usePathname } from "next/navigation";
 
 export function PaginationDemo({
   page,
@@ -14,6 +17,8 @@ export function PaginationDemo({
   page: number;
   totalPage: number;
 }) {
+  const basePath = usePathname()
+  
   return (
     <Pagination className="md:mt-8 w-full mb-8 md:mb-0">
       <PaginationContent className="flex-wrap justify-center gap-1 sm:gap-2">
@@ -22,7 +27,7 @@ export function PaginationDemo({
             <span className="pr-1.5 text-sm opacity-50">Previous</span>
           ) : (
             <PaginationPrevious
-              href={`/?page=${page - 1}`}
+              href={`${basePath}/?page=${page - 1}`}
               className="cursor-pointer"
             />
           )}
@@ -31,7 +36,12 @@ export function PaginationDemo({
           const pageNumber = idx + 1;
           return (
             <PaginationItem key={pageNumber}>
-              <PaginationLink isActive={page === pageNumber} href={`/?page=${pageNumber}`}>{pageNumber}</PaginationLink>
+              <PaginationLink
+                isActive={page === pageNumber}
+                href={`${basePath}/?page=${pageNumber}`}
+              >
+                {pageNumber}
+              </PaginationLink>
             </PaginationItem>
           );
         })}
@@ -41,7 +51,7 @@ export function PaginationDemo({
             <span className="pl-1.5 text-sm opacity-50">Next</span>
           ) : (
             <PaginationNext
-              href={`/?page=${page + 1}`}
+              href={`${basePath}/?page=${page + 1}`}
               className="cursor-pointer"
             />
           )}

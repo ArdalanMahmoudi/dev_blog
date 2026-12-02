@@ -25,7 +25,7 @@ export function NavDropdown() {
             <ul className="grid w-50 gap-2 p-3">
               <li>
                 <NavigationMenuLink >
-                  <Link href="/categories">
+                  <Link href="/posts">
                     All posts
                   </Link>
                 </NavigationMenuLink>

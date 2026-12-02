@@ -2,7 +2,7 @@ import SiteSection from "@/components/common/SiteSection";
 import Sidebar from "@/components/layout/Sidebar";
 import { HeroSlider } from "./_components/HeroSlider";
 import { Suspense } from "react";
-import PostList from "./_components/PostList";
+import PostList from "../../components/common/PostList";
 import { PostsSkeleton } from "./_components/PostsSkeleton";
 import { getPosts } from "@/lib/api";
 

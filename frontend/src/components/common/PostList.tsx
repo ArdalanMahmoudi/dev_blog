@@ -1,11 +1,13 @@
 import { PaginationDemo } from "@/components/common/Pagination";
-import PostCard from "@/app/(public)/_components/PostCard";
+import PostCard from "@/components/common/PostCard";
 import { getPosts } from "@/lib/api";
 import { Paginated, Post } from "@/types";
 import { notFound } from "next/navigation";
 
 const LIMIT = 4;
 async function PostList({ searchParams }) {
+
+  
   const params = await searchParams;
   const parsedNumber = Number(params.page);
   const pageNumber =
