@@ -42,15 +42,7 @@ function Header({categories}:{categories:Category[]}) {
                   Home
                 </ActiveLink>
               </li>
-              <li className="leading-[1.9]">
-                <ActiveLink
-                  activeClassName="text-primary!"
-                  href={"/categories/travel"}
-                  className="text-muted-foreground hover:text-accent-foreground px-2 py-7"
-                >
-                  Travel
-                </ActiveLink>
-              </li>
+              
               <li className="leading-[1.9]">
                 <NavDropdown categories={categories}/>
               </li>
