@@ -26,6 +26,6 @@ export type Paginated<T> = {
 
 export type HeroSilder = Pick<Post,  "coverImage" | "excerpt" | "category" |"title" | "slug">
 
-
-
 export type PostCardProp = Pick<Post,  "slug" | "title" | "coverImage" | "publishedAt" | "author" >
+
+// export type 

@@ -1,11 +1,13 @@
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import { getCategories } from "@/lib/api";
 import React from "react";
 
-function layout({ children }: { children: React.ReactNode }) {
+async function layout({ children }: { children: React.ReactNode }) {
+  const categories = await getCategories()
   return (
     <>
-      <Header />
+      <Header categories={categories}/>
       {children}
       <Footer/>
     </>

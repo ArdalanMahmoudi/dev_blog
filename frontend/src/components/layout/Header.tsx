@@ -5,8 +5,9 @@ import Link from "next/link";
 import { NavDropdown } from "./DropdownMenu";
 import ActiveLink from "../common/ActiveLink";
 import { MobileHeader } from "./MobileHeader";
+import { Category } from "@/types";
 
-function Header() {
+function Header({categories}:{categories:Category[]}) {
   return (
     <header>
       <TopBar />
@@ -51,7 +52,7 @@ function Header() {
                 </ActiveLink>
               </li>
               <li className="leading-[1.9]">
-                <NavDropdown />
+                <NavDropdown categories={categories}/>
               </li>
               <li className="leading-[1.9]">
                 <ActiveLink

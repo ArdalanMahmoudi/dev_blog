@@ -35,3 +35,42 @@ export async function getPostBySlug(slug: string) {
 }
 
 
+export async function getCountPostPublished() {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/posts/count`)
+  if (!res.ok) {
+    throw new Error(`Fail to load post ${res.status}`)
+  }
+  const data = await res.json()
+  return data.total
+}
+
+export async function getCategoryBySlug(slug:string) {
+  "use cache"
+  cacheLife("days")
+  const res =  await fetch(`${process.env.NEXT_PUBLIC_API_URL}/categories/${slug}`)
+  if (res.status === 404) {
+    notFound()
+  }
+  if (!res.ok) {
+    throw new Error(`Failed to load post: ${res.status}`)
+  }
+
+  const data = await res.json()
+  return data
+}
+
+export async function getCategoryPosts(slug:string, page:number,limit:number) {
+  "use cache";
+  cacheLife("hours");
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/categories/${slug}?page=${page}&limit=${limit}`,
+  );
+  if (res.status === 404) {
+    notFound()
+  }
+
+  const posts = await res.json();
+  return posts;
+}
+
+

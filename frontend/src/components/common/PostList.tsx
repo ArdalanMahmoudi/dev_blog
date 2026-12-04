@@ -8,11 +8,11 @@ const LIMIT = 4;
 async function PostList({ searchParams }) {
 
   
-  const params = await searchParams;
-  const parsedNumber = Number(params.page);
+  const {page, limit} = await searchParams;
+  const parsedNumber = Number(page);
   const pageNumber =
     Number.isInteger(parsedNumber) && parsedNumber >= 1 ? parsedNumber : 1;
-  const posts:Paginated<Post> = await getPosts(pageNumber, LIMIT);
+  const posts:Paginated<Post> = await getPosts(pageNumber, limit ? limit : LIMIT);
   const totalPage = Math.ceil(posts.total / LIMIT);
 
   return (
