@@ -1,3 +1,6 @@
+import { loginSchema, registerSchema } from "@/app/schema";
+import z from "zod";
+
 export type Category = {
     id:number
     name:string,
@@ -17,6 +20,12 @@ export type Post = {
   author:{name:string | null}
 };
 
+export type User = {
+    id:number
+    name?:string
+    email:string
+    password:string
+}
 export type Paginated<T> = {
     data:T[]
     page:number
@@ -28,4 +37,5 @@ export type HeroSilder = Pick<Post,  "coverImage" | "excerpt" | "category" |"tit
 
 export type PostCardProp = Pick<Post,  "slug" | "title" | "coverImage" | "publishedAt" | "author" >
 
-// export type 
+export type RegisterFormValues = z.infer<typeof registerSchema>
+export type LoginFormValues = z.infer<typeof loginSchema>

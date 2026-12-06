@@ -17,42 +17,42 @@ export function PaginationDemo({
   page: number;
   totalPage: number;
 }) {
-  const basePath = usePathname()
-  
+  const basePath = usePathname();
+
   return (
     <Pagination className="md:mt-8 w-full mb-8 md:mb-0">
-      <PaginationContent className="flex-wrap justify-center gap-1 sm:gap-2">
+      <PaginationContent className="flex-wrap  justify-center w-full gap-1 sm:gap-8">
         <PaginationItem>
           {page <= 1 ? (
             <span className="pr-1.5 text-sm opacity-50">Previous</span>
           ) : (
             <PaginationPrevious
               href={`${basePath}/?page=${page - 1}`}
-              className="cursor-pointer"
+              className="cursor-pointer px-6 py-2 border border-border rounded-none"
             />
           )}
         </PaginationItem>
-        {Array.from({ length: totalPage }, (_, idx) => {
-          const pageNumber = idx + 1;
-          return (
-            <PaginationItem key={pageNumber}>
+        <PaginationItem>
+          {Array.from({ length: totalPage }, (_, idx) => {
+            const pageNumber = idx + 1;
+            return (
               <PaginationLink
+                key={pageNumber}
                 isActive={page === pageNumber}
                 href={`${basePath}/?page=${pageNumber}`}
               >
                 {pageNumber}
               </PaginationLink>
-            </PaginationItem>
-          );
-        })}
-
+            );
+          })}
+        </PaginationItem>
         <PaginationItem>
           {page >= totalPage ? (
             <span className="pl-1.5 text-sm opacity-50">Next</span>
           ) : (
             <PaginationNext
               href={`${basePath}/?page=${page + 1}`}
-              className="cursor-pointer"
+              className="cursor-pointer px-6 py-2 border border-border rounded-none"
             />
           )}
         </PaginationItem>

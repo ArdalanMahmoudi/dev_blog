@@ -54,6 +54,8 @@ function PostCard({coverImage, author, publishedAt, title, slug}:PostCardProp) {
           <h3 className="wrap-break-word text-wrap line-clamp-2 font-heading text-lg text-foreground sm:text-xl">
             {title}
           </h3>
+     
+         
         </div>
       </Link>
     </div>
