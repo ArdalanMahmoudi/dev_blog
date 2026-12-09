@@ -34,7 +34,7 @@ export function InputInlineStart({
         <FieldLabel className={`${classNameLabel!} text-base`} htmlFor={props.id}>
           {props.required && label?.length ? (
             <>
-              {label} <b className="text-red-500">*</b>
+              {label} <b className="text-destructive">*</b>
             </>
           ) : (
             label
@@ -53,7 +53,7 @@ export function InputInlineStart({
           />
           <InputGroupAddon align="inline-end">{icon}</InputGroupAddon>
         </InputGroup>
-        <FieldDescription className={`text-start text-red-500 h-6 `}>
+        <FieldDescription className={`text-start h-6 text-xs ${error ? "text-destructive" : "text-muted-foreground"}`}>
           {caption}
         </FieldDescription>
       </Field>
@@ -63,7 +63,7 @@ export function InputInlineStart({
         <FieldLabel className={classNameLabel!} htmlFor={props.name}>
           {props.required && label?.length ? (
             <>
-              {label} <b className="text-red-500">*</b>
+              {label} <b className="text-destructive">*</b>
             </>
           ) : (
             label
@@ -75,7 +75,7 @@ export function InputInlineStart({
           name={props.name}
           className={`${classNameInput ? classNameInput : "bg-white"} w-full h-52`}
         />
-        <FieldDescription className="text-start text-red-500">
+        <FieldDescription className={`text-start h-6 text-xs ${error ? "text-destructive" : "text-muted-foreground"}`}>
           {caption}
         </FieldDescription>
       </Field>

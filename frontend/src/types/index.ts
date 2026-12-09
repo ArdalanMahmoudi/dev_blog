@@ -2,11 +2,11 @@ import { loginSchema, registerSchema } from "@/app/schema";
 import z from "zod";
 
 export type Category = {
-    id:number
-    name:string,
-    slug:string,
-    count?:string
-}
+  id: number;
+  name: string;
+  slug: string;
+  count?: string;
+};
 
 export type Post = {
   id: number;
@@ -17,25 +17,37 @@ export type Post = {
   coverImage: string;
   publishedAt: string | null;
   category: Category;
-  author:{name:string | null}
+  author: { name: string | null };
 };
 
 export type User = {
-    id:number
-    name?:string
-    email:string
-    password:string
-}
+  id: number;
+  name?: string;
+  email: string;
+  password: string;
+};
 export type Paginated<T> = {
-    data:T[]
-    page:number
-    limit:number,
-    total:number
-}
+  data: T[];
+  page: number;
+  limit: number;
+  total: number;
+};
 
-export type HeroSilder = Pick<Post,  "coverImage" | "excerpt" | "category" |"title" | "slug">
+export type HeroSilder = Pick<
+  Post,
+  "coverImage" | "excerpt" | "category" | "title" | "slug"
+>;
 
-export type PostCardProp = Pick<Post,  "slug" | "title" | "coverImage" | "publishedAt" | "author" >
+export type PostCardProp = Pick<
+  Post,
+  "slug" | "title" | "coverImage" | "publishedAt" | "author"
+>;
 
-export type RegisterFormValues = z.infer<typeof registerSchema>
-export type LoginFormValues = z.infer<typeof loginSchema>
+export type RegisterFormValues = z.infer<typeof registerSchema>;
+export type LoginFormValues = z.infer<typeof loginSchema>;
+export type PostFormValues = {
+  title: string;
+  slug: string;
+  excerpt?: string;
+  category: Category | null;
+};

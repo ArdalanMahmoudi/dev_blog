@@ -1,57 +1,37 @@
 "use client";
 
 import Link, { LinkProps } from "next/link";
-import React, { PropsWithChildren, useEffect, useState } from "react";
+import React, { PropsWithChildren } from "react";
 import { usePathname } from "next/navigation";
+import { cn } from "cn";
 
-const getLinkUrl = (href: LinkProps["href"], as?: LinkProps["as"]): string => {
-  if (as) return as.toString();
-  return href.toString();
-};
-
-type ActiveLinkProps = LinkProps & {
+type ActiveLinkProps = Omit<LinkProps, "href"> & {
+  href: string;
   className?: string;
-  activeClassName: string;
+  activeClassName?: string;
+  exact: boolean;
 };
 
 const ActiveLink = ({
+  href,
   children,
   activeClassName,
   className,
+  exact = false,
   ...props
 }: PropsWithChildren<ActiveLinkProps>) => {
   const pathname = usePathname();
-  
-  
-  const [computedClassName, setComputedClassName] = useState(className);
-
-  useEffect(() => {
-    if (pathname) {
-      const linkUrl = getLinkUrl(props.href, props.as);
-
-      const linkPathname = new URL(linkUrl, location.href).pathname;
-      // const activePathname = new URL(pathname, location.href).pathname;
-      const activePathname = new URL(pathname, location.href).pathname;
-      const newClassName =
-        linkPathname === activePathname
-          ? `${className} ${activeClassName}`.trim()
-          : className;
-
-      if (newClassName !== computedClassName) {
-        setComputedClassName(newClassName);
-      }
-    }
-  }, [
-    pathname,
-    props.as,
-    props.href,
-    activeClassName,
-    className,
-    computedClassName,
-  ]);
+  const isActive = exact
+    ? pathname === href
+    : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <Link className={computedClassName} {...props}>
+    <Link
+      href={href}
+      className={cn(className, isActive && activeClassName)}
+      aria-current={isActive ? "page" : undefined}
+      {...props}
+    >
       {children}
     </Link>
   );
