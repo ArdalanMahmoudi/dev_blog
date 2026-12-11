@@ -7,10 +7,10 @@ import { createUser } from "../queries/user";
 const router = Router();
 
 router.post("/register", validate(verifyUserSchema), async (req, res) => {
-  const { email, password } = req.body;
-  const hashedPassword = await hashPassword(password);
+  const { email, password, name } = req.body;
   try {
-    await createUser(email, hashedPassword);
+    const hashedPassword = await hashPassword(password);
+    await createUser(email, hashedPassword, name);
     res.status(201).json({ message: "Signup Successfully!" });
   } catch (error: any) {
     if (error.sqlState === "23505") {

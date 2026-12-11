@@ -26,6 +26,13 @@ router.get("/", async (req, res) => {
   });
 });
 
+
+router.get("/count", async(req,res) => {
+  const postCount = await countPublishedPosts()
+  res.json(postCount)
+})
+
+
 router.get("/:slug", async (req, res) => {
   const slug = req.params.slug;
   const post = await getPublishedPostBySlug(slug);
@@ -35,5 +42,6 @@ router.get("/:slug", async (req, res) => {
   }
   res.json(post);
 });
+
 
 export default router;

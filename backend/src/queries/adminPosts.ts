@@ -10,6 +10,7 @@ interface NewPost {
   content: string;
   excerpt?: string;
   published?: boolean;
+  coverImage:string
 }
 
 type UpdatePost = z.infer<typeof updatePostSchema>;
@@ -31,6 +32,7 @@ export async function createPost(input: NewPost) {
     categoryId: input.categoryId,
     content: input.content,
     authorId: input.authorId,
+    coverImage:input.coverImage,
     published,
     ...(input.excerpt !== undefined && { excerpt: input.excerpt }),
     ...(published && { publishedAt: new Date() }),

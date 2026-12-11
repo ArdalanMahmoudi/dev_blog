@@ -1,22 +1,43 @@
 import { Router } from "express";
-import { getCategoryBySlug, listCategories } from "../queries/categories";
-import { listPublishedPostsByCategoryId } from "../queries/posts";
+import { countPublishedPostsInCategory, getCategoryBySlug, listCategories } from "../queries/categories";
+import {
+  countPublishedPosts,
+  listPublishedPosts,
+  listPublishedPostsByCategoryId,
+} from "../queries/posts";
+import { listPostQuerySchema } from "../schema";
 
-const router = Router()
+const router = Router();
 
-router.get("/", async(req,res) => {
-    const categories = await listCategories()
-    res.json(categories)
-})
-router.get("/:slug", async(req,res) => {
-    const slug = req.params.slug
-    const category = await getCategoryBySlug(slug)
-    if (!category) {
-        res.status(404).json({error:"Category not found!"})
-        return
-    }
-    const posts = await listPublishedPostsByCategoryId(category.id)
-    res.json(posts)
-})
+router.get("/:slug", async (req, res) => {
+  const parsed = listPostQuerySchema.safeParse(req.query);
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.issues });
+    return;
+  }
+  const slug = req.params.slug;
+  const category = await getCategoryBySlug(slug);
+  if (!category) {
+    res.status(404).json({ error: "Category not found!" });
+    return;
+  }
 
-export default router
+  const [posts, total] = await Promise.all([
+    listPublishedPosts(parsed.data.page, parsed.data.limit, category.id),
+    (await countPublishedPostsInCategory(category.id)).total,
+  ]);
+
+  res.json({
+    category,
+    data: posts,
+    page: parsed.data.page,
+    limit: parsed.data.limit,
+    total,
+  });
+});
+router.get("/", async (req, res) => {
+  const categories = await listCategories();
+  res.json(categories);
+});
+
+export default router;

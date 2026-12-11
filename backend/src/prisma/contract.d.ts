@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'0f93c7d1aee9e350193a3b394750926834c3580f74ec1170648b4ba22208e838'>;
+  StorageHashBase<'68b54eff13527e505e2cb318e6e450bcf3feba927cd9d45df74499d4dc840468'>;
 export type ExecutionHash =
   ExecutionHashBase<'4282d15b5387558670c59e0c5765bed233316c30acb0b6028bf1aebd9e49896d'>;
 export type ProfileHash =
@@ -320,6 +320,7 @@ export namespace Models {
     authorId: FieldOutputTypes['public']['Post']['authorId'];
     categoryId: FieldOutputTypes['public']['Post']['categoryId'];
     content: FieldOutputTypes['public']['Post']['content'];
+    coverImage: FieldOutputTypes['public']['Post']['coverImage'];
     createdAt: FieldOutputTypes['public']['Post']['createdAt'];
     excerpt: FieldOutputTypes['public']['Post']['excerpt'];
     id: FieldOutputTypes['public']['Post']['id'];
@@ -337,6 +338,7 @@ export namespace Models {
     email: FieldOutputTypes['public']['User']['email'];
     id: FieldOutputTypes['public']['User']['id'];
     isAdmin: FieldOutputTypes['public']['User']['isAdmin'];
+    name: FieldOutputTypes['public']['User']['name'];
     password: FieldOutputTypes['public']['User']['password'];
     updatedAt: FieldOutputTypes['public']['User']['updatedAt'];
     posts: public_Post[];
@@ -415,6 +417,12 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
                 readonly content: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly coverImage: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
@@ -560,6 +568,12 @@ type ContractBase = Omit<
                   };
                   readonly many: false;
                 };
+                readonly name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
                 readonly password: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
@@ -650,6 +664,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly coverImage: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly createdAt: {
                 readonly nullable: false;
                 readonly type: {
@@ -725,6 +743,7 @@ type ContractBase = Omit<
                 readonly authorId: { readonly column: 'authorId' };
                 readonly categoryId: { readonly column: 'categoryId' };
                 readonly content: { readonly column: 'content' };
+                readonly coverImage: { readonly column: 'coverImage' };
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly excerpt: { readonly column: 'excerpt' };
                 readonly id: { readonly column: 'id' };
@@ -758,6 +777,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
               };
+              readonly name: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly password: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -789,6 +812,7 @@ type ContractBase = Omit<
                 readonly email: { readonly column: 'email' };
                 readonly id: { readonly column: 'id' };
                 readonly isAdmin: { readonly column: 'isAdmin' };
+                readonly name: { readonly column: 'name' };
                 readonly password: { readonly column: 'password' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
               };

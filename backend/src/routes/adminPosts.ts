@@ -31,7 +31,7 @@ router.get("/:id", async (req, res) => {
 });
 
 router.post("/", validate(createPostSchema), async (req, res) => {
-  const { title, slug, categoryId, content, excerpt, published } = req.body;
+  const { title, slug, categoryId, content, excerpt, published,coverImage } = req.body;
 
   try {
     const result = await createPost({
@@ -41,6 +41,7 @@ router.post("/", validate(createPostSchema), async (req, res) => {
       content,
       excerpt,
       published,
+      coverImage,
       authorId: Number(res.locals.userId),
     });
     res.status(201).json({ message: "Create New Post", data: result });
@@ -70,7 +71,7 @@ router.delete("/:id", async (req, res) => {
 router.patch("/:id", validate(updatePostSchema), async (req, res) => {
   const id = Number(req.params.id);
 
-  const { title, slug, content, excerpt, categoryId, published } = req.body;
+  const { title, slug, content, excerpt, categoryId, published, coverImage } = req.body;
 
   const result = await updatePost(id, {
     title,
@@ -78,6 +79,7 @@ router.patch("/:id", validate(updatePostSchema), async (req, res) => {
     content,
     excerpt,
     categoryId,
+    coverImage,
     published,
   });
   if (!result) {

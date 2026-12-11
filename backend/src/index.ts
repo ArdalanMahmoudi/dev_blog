@@ -6,10 +6,13 @@ import loginRouter from "./routes/login";
 import registerRouter from "./routes/register";
 import adminPosts from "./routes/adminPosts";
 import adminCategories from "./routes/adminCategories"
+import cors from "cors"
 
 const app = express();
 app.use(express.json());
-
+app.use(cors({
+  origin:"http://localhost:3000"
+}))
 app.use("/posts", postsRouter)
 app.use("/categories", categoriesRouter)
 app.use("/auth", loginRouter)
