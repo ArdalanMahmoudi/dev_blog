@@ -1,4 +1,4 @@
-import { loginSchema, registerSchema } from "@/app/schema";
+import { createPostSchema, loginSchema, registerSchema } from "@/app/schema";
 import z from "zod";
 
 export type Category = {
@@ -45,9 +45,4 @@ export type PostCardProp = Pick<
 
 export type RegisterFormValues = z.infer<typeof registerSchema>;
 export type LoginFormValues = z.infer<typeof loginSchema>;
-export type PostFormValues = {
-  title: string;
-  slug: string;
-  excerpt?: string;
-  category: Category | null;
-};
+export type PostFormValues = z.infer<typeof createPostSchema>

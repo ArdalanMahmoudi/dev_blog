@@ -33,7 +33,7 @@ function ConfirmDialog({
 }: ConfirmDialogProps) {
   return (
     <AlertDialog>
-      <AlertDialogTrigger asChild>{children}</AlertDialogTrigger>
+      <AlertDialogTrigger asChild className={"flex-1"}>{children}</AlertDialogTrigger>
 
       <AlertDialogContent>
         <AlertDialogHeader>

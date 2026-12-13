@@ -54,7 +54,7 @@ export function InputInlineStart({
           <InputGroupAddon align="inline-end">{icon}</InputGroupAddon>
         </InputGroup>
         <FieldDescription className={`text-start h-6 text-xs ${error ? "text-destructive" : "text-muted-foreground"}`}>
-          {caption}
+          {error ? error : caption}
         </FieldDescription>
       </Field>
     )) ||
@@ -76,7 +76,7 @@ export function InputInlineStart({
           className={`${classNameInput ? classNameInput : "bg-white"} w-full h-52`}
         />
         <FieldDescription className={`text-start h-6 text-xs ${error ? "text-destructive" : "text-muted-foreground"}`}>
-          {caption}
+          {error ? error : caption}
         </FieldDescription>
       </Field>
     ))

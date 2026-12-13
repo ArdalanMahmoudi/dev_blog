@@ -1,23 +1,33 @@
 "use client";
 import React from "react";
 import { Card, CardDescription, CardHeader, CardTitle } from "../ui/card";
-import { ImageIcon } from "lucide-react";
+import { ImageIcon, Loader2Icon } from "lucide-react";
 import { useFormContext } from "react-hook-form";
 import Image from "next/image";
 import { Button } from "../ui/button";
 import ConfirmDialog from "../common/ConfirmDialog";
+import { PostFormValues } from "@/types";
 
 function CoverImageCard() {
   const inputRef = React.useRef<HTMLInputElement>(null);
-  const { setValue } = useFormContext();
+  const {
+    setValue,
+    formState: { errors },
+  } = useFormContext<PostFormValues>();
   const [preview, setPreview] = React.useState<string | null>(null);
+  const [isLoading, setIsLoading] = React.useState<boolean>(false);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const urlImage = URL.createObjectURL(file);
-    setValue("coverImage", file);
+    setValue("coverImage", file, {
+      shouldValidate: true,
+      shouldDirty: true,
+      shouldTouch: true,
+    });
     setPreview(urlImage);
+    setIsLoading(true);
   };
 
   const handleRemoveFile = () => {
@@ -27,6 +37,7 @@ function CoverImageCard() {
       inputRef.current.value = "";
     }
   };
+
   const handleChangeImage = () => {
     if (!inputRef.current) return;
     inputRef.current.value = "";
@@ -72,8 +83,15 @@ function CoverImageCard() {
               height={200}
               src={preview}
               alt="Cover Preview"
+              onLoad={() => setIsLoading(false)}
+              onError={() => setIsLoading(false)}
               className="max-h-60 rounded-lg object-cover"
             />
+            {isLoading && (
+              <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-background/70">
+                <Loader2Icon className="size-6 animate-spin text-muted-foreground" />
+              </div>
+            )}
             <p className="text-sm text-muted-foreground text-center">
               Upload a cover image for your post. This image will be displayed
               at the top of your article.
@@ -86,7 +104,11 @@ function CoverImageCard() {
                 cancelText="Keep Image"
                 onConfirm={handleRemoveFile}
               >
-                <Button className={"flex-1"} type="button" variant="destructive">
+                <Button
+                  className={"w-full"}
+                  type="button"
+                  variant="destructive"
+                >
                   Remove
                 </Button>
               </ConfirmDialog>
@@ -111,6 +133,7 @@ function CoverImageCard() {
                 Drag and drop an image here, or click to select a file.
               </p>
             </label>
+
             <div className="text-sm text-muted-foreground text-center">
               <p>Recommended image size: 1200x628 pixels</p>
               <p>Supported formats: JPG, PNG, GIF</p>
@@ -125,6 +148,11 @@ function CoverImageCard() {
               </button>
             </div>
           </>
+        )}
+        {errors.coverImage && (
+          <p className="text-sm text-center text-destructive">
+            {errors.coverImage.message}
+          </p>
         )}
       </div>
     </Card>

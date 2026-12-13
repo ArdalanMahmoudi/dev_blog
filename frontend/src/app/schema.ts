@@ -2,11 +2,24 @@ import z from "zod";
 
 export const registerSchema = z.object({
   name: z.string(),
-  email: z.string().toLowerCase().email({error:"Enter a vlid email"}),
-  password: z.string().min(8, {error:"At least 8 characters"}),
+  email: z.string().toLowerCase().email({ error: "Enter a vlid email" }),
+  password: z.string().min(8, { error: "At least 8 characters" }),
 });
 
 export const loginSchema = z.object({
-  email:z.string().toLowerCase().email({error:"Enter a vlid email"}),
-  password: z.string().min(8, {error:"At least 8 characters"}),
-})
+  email: z.string().toLowerCase().email({ error: "Enter a vlid email" }),
+  password: z.string().min(8, { error: "At least 8 characters" }),
+});
+
+export const createPostSchema = z.object({
+  title: z.string().min(3, "Title must be at least 3 characters"),
+  slug: z.string().min(3, "Slug required"),
+  excerpt: z.string().optional(),
+  content: z.string().min(1, "Content is required").optional(),
+  categoryId: z.string().min(1,"select a Category"),
+  coverImage: z
+    .instanceof(File, { error: "Cover image is required" })
+    .refine((f) => f.size <= 2_000_000, {
+      error: "Max 2MB",
+    }),
+});

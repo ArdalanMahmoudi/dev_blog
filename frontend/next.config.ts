@@ -10,9 +10,13 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol:'https',
-        hostname:'picsum.photos'
-      }
+        protocol: "https",
+        hostname: "picsum.photos",
+      },
+      {
+        protocol: "https",
+        hostname: "t1yryzf6y7fjyiol.public.blob.vercel-storage.com",
+      },
     ],
   },
   turbopack: {

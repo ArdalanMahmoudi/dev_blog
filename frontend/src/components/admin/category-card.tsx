@@ -9,10 +9,13 @@ import {
 import { FolderOpenIcon } from "lucide-react";
 import { Field, FieldLabel } from "../ui/field";
 import { Controller, useFormContext } from "react-hook-form";
-import { Category } from "@/types";
+import { Category, PostFormValues } from "@/types";
 
 function CategoryCard({ categories }: { categories: Category[] }) {
-  const { control } = useFormContext();
+  const {
+    control,
+    formState: { errors },
+  } = useFormContext<PostFormValues>();
   return (
     <Card className="border border-border/70 shadow-sm">
       {/* header */}
@@ -31,15 +34,16 @@ function CategoryCard({ categories }: { categories: Category[] }) {
       {/* content */}
       <CardContent className="space-y-6 p-6">
         <Field className="w-full text-start">
-          <FieldLabel htmlFor="category" className="text-base">
+          <FieldLabel htmlFor="categoryId" className="text-base">
             Select Category
             <b className="text-destructive">*</b>
           </FieldLabel>
           <Controller
-            name="category"
+            name="categoryId"
             control={control}
             render={({ field: { onChange, onBlur, value } }) => (
               <select
+                required
                 id={"category"}
                 onChange={onChange}
                 onBlur={onBlur}
@@ -48,15 +52,20 @@ function CategoryCard({ categories }: { categories: Category[] }) {
                   "h-full w-full text-base! font-mono border border-border p-2"
                 }
               >
-                <option value="">all</option>
+                <option value="">Select a category</option>
                 {categories.map((category) => (
-                  <option key={category.id} value={category.slug}>
+                  <option key={category.id} value={category.id}>
                     {category.name}
                   </option>
                 ))}
               </select>
             )}
           />
+          {errors.categoryId?.message && (
+            <p className="text-sm text-destructive">
+              {errors.categoryId.message}
+            </p>
+          )}
         </Field>
       </CardContent>
     </Card>

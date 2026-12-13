@@ -108,6 +108,7 @@ function LoginForm() {
             caption={errors.email?.message}
             element="input"
             label="Email"
+            type="email"
             required
           />
 
@@ -117,6 +118,7 @@ function LoginForm() {
             caption={errors.password?.message}
             element="input"
             label="Password"
+            type="password"
             required
           />
 

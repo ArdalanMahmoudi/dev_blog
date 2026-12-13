@@ -1,9 +1,10 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { notFound } from "next/navigation";
 
 export async function getPosts(page: number, limit: number) {
   "use cache";
   cacheLife("hours");
+  cacheTag("posts");
   const res = await fetch(
     `${process.env.API_URL}/posts?page=${page}&limit=${limit}`,
   );
@@ -14,6 +15,7 @@ export async function getPosts(page: number, limit: number) {
 export async function getCategories() {
   "use cache";
   cacheLife("days");
+  cacheTag("categories")
   const res = await fetch(`${process.env.API_URL}/categories`);
   const categories = await res.json();
   return categories;
@@ -22,6 +24,7 @@ export async function getCategories() {
 export async function getPostBySlug(slug: string) {
   "use cache";
   cacheLife("hours");
+  cacheTag("posts");
   const res = await fetch(`${process.env.API_URL}/posts/${slug}`);
   if (res.status === 404) {
     notFound();
@@ -45,6 +48,7 @@ export async function getCountPostPublished() {
 export async function getCategoryBySlug(slug: string) {
   "use cache";
   cacheLife("days");
+  cacheTag("categories");
   const res = await fetch(
     `${process.env.API_URL}/categories/${slug}`,
   );
@@ -66,6 +70,7 @@ export async function getCategoryPosts(
 ) {
   "use cache";
   cacheLife("hours");
+  cacheTag("posts");
   const res = await fetch(
     `${process.env.API_URL}/categories/${slug}?page=${page}&limit=${limit}`,
   );
@@ -76,5 +81,7 @@ export async function getCategoryPosts(
   const posts = await res.json();
   return posts;
 }
+
+
 
 

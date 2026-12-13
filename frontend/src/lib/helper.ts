@@ -7,3 +7,7 @@ export function formatDate(date:string | null) {
         timeZone:"UTC"
     })
 }
+
+// export async function getCookie(params:type) {
+    
+// }

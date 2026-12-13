@@ -8,15 +8,24 @@ import {
 } from "@/components/ui/card";
 import { FileText } from "lucide-react";
 import { InputInlineStart } from "../common/InputGroup";
-import {  useFormContext } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
 import { Button } from "../ui/button";
+import { PostFormValues } from "@/types";
+import ContentField from "./content-field";
 
-function PostDetails() {
+function PostDetails({
+  onSubmit,
+}: {
+  onSubmit: (data: PostFormValues, published: boolean) => Promise<void>;
+}) {
   const {
     register,
+    handleSubmit,
     formState: { errors, isSubmitting },
-  } = useFormContext();
+  } = useFormContext<PostFormValues>();
+  
 
+  
   return (
     <Card className="border-border/70 shadow-sm">
       {/* header */}
@@ -36,8 +45,6 @@ function PostDetails() {
         </div>
       </CardHeader>
 
-      {/* content */}
-
       <CardContent className="space-y-6 p-6">
         {/* title */}
         <InputInlineStart
@@ -46,6 +53,7 @@ function PostDetails() {
           required
           id="title"
           placeholder="Enter your post title..."
+          error={errors.title?.message}
           {...register("title")}
         />
         {/* slug */}
@@ -54,6 +62,7 @@ function PostDetails() {
           label="Slug"
           id="slug"
           placeholder="your-post-slug"
+          error={errors.slug?.message}
           caption="This will be used in your post URL."
           {...register("slug")}
         />
@@ -63,13 +72,30 @@ function PostDetails() {
           label="Excerpt"
           id="excerpt"
           placeholder="Write a short description of your post..."
+          error={errors.excerpt?.message}
           caption="A short summary that describes your article."
           {...register("excerpt")}
         />
-        <Button variant={"outline"}>Save Draft</Button>
-        <Button type="submit" disabled={isSubmitting} variant={"default"}>
-          {isSubmitting ? "Publishing..." : "Published"}
-        </Button>
+        {/* content */}
+        <ContentField/>
+        <div className="flex items-center gap-2">
+          <Button
+            onClick={handleSubmit((data) => onSubmit(data, false))}
+            type="button"
+            disabled={isSubmitting}
+            variant={"outline"}
+          >
+            {isSubmitting ? "Save as Draft" : "Save Draft"}
+          </Button>
+          <Button
+            onClick={handleSubmit((data) => onSubmit(data, true))}
+            type="button"
+            disabled={isSubmitting}
+            variant={"default"}
+          >
+            {isSubmitting ? "Publishing..." : "Publish"}
+          </Button>
+        </div>
       </CardContent>
     </Card>
   );
