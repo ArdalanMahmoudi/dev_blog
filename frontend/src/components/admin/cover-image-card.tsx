@@ -6,15 +6,15 @@ import { useFormContext } from "react-hook-form";
 import Image from "next/image";
 import { Button } from "../ui/button";
 import ConfirmDialog from "../common/ConfirmDialog";
-import { PostFormValues } from "@/types";
+import { UpdatePostValues } from "@/types";
 
-function CoverImageCard() {
+function CoverImageCard({url}:{url?:string}) {
   const inputRef = React.useRef<HTMLInputElement>(null);
   const {
     setValue,
     formState: { errors },
-  } = useFormContext<PostFormValues>();
-  const [preview, setPreview] = React.useState<string | null>(null);
+  } = useFormContext<UpdatePostValues>();
+  const [preview, setPreview] = React.useState<string | null>(url ?? null);
   const [isLoading, setIsLoading] = React.useState<boolean>(false);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {

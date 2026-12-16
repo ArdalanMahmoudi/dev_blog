@@ -16,10 +16,29 @@ export const createPostSchema = z.object({
   slug: z.string().min(3, "Slug required"),
   excerpt: z.string().optional(),
   content: z.string().min(1, "Content is required").optional(),
-  categoryId: z.string().min(1,"select a Category"),
+  categoryId: z.string().min(1, "select a Category"),
   coverImage: z
     .instanceof(File, { error: "Cover image is required" })
     .refine((f) => f.size <= 2_000_000, {
       error: "Max 2MB",
     }),
+});
+
+export const updatePostSchema = z.object({
+  title: z.string().min(3, "Title must be at least 3 characters"),
+  slug: z.string().min(3, "Slug required"),
+  excerpt: z.string().optional(),
+  content: z.string().min(1, "Content is required").optional(),
+  categoryId: z.string().min(1, "select a Category"),
+  coverImage: z.union([
+    z
+      .instanceof(File, { error: "Cover image is required" })
+      .refine((f) => f.size <= 2_000_000, {
+        error: "Max 2MB",
+      }),
+
+    z.string().min(1, {
+      message: "The image address is not valid.",
+    }),
+  ]),
 });

@@ -25,7 +25,7 @@ async function NewPostPage() {
       </div>
       {/* admin-postform */}
       <div className="xl:col-span-12">
-        <AdminPostform categories={categories}/>
+        <AdminPostform categories={categories} mode="create" />
       </div>
     </div>
   );

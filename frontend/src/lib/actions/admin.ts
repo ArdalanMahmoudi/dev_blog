@@ -1,52 +1,69 @@
 "use server";
-import { PostFormValues } from "@/types";
+import { CreatePostValues, UpdatePostValues } from "@/types";
 import { revalidatePath, updateTag } from "next/cache";
-import { cookies } from "next/headers";
+import { authenticatedFetch } from "../api/client";
 
-type CreatePostResult = { success: true } | { success: false; error: string };
+type HandlerPostResult = { success: true } | { success: false; error: string };
 
 export async function createPost(
-  data: Omit<PostFormValues, "coverImage"> & {
+  data: Omit<CreatePostValues, "coverImage"> & {
     coverImage: string;
     published: boolean;
   },
-): Promise<CreatePostResult> {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("access_token")?.value;
-
+): Promise<HandlerPostResult> {
   try {
-    const res = await fetch(`${process.env.API_URL}/admin/posts`, {
-      method: "POST",
+    const result = await authenticatedFetch("admin/posts", "POST", {
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify({
-        ...data,
-        coverImage: data.coverImage,
-        published: data.published,
-      }),
+      body: JSON.stringify(data),
     });
-    if (!res.ok) {
+    if (!result.ok) {
       return { success: false, error: "Failed to create post " };
     }
     updateTag("posts");
-    updateTag("categories");
-    revalidatePath("/", "layout");
+    revalidatePath("/admin/posts");
     return { success: true };
   } catch (error) {
     return { success: false, error: "Network error" };
   }
 }
 
+export async function updatePost(
+  data: Omit<UpdatePostValues, "coverImage"> & {
+    coverImage: string;
+    published: boolean;
+  },
+  id: number,
+): Promise<HandlerPostResult> {
+  
+  try {
+    const result = await authenticatedFetch(`admin/posts/${id}`, "PATCH", {
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+    if (!result.ok) {
+      return { success: false, error: `Failed to update post${result.status}` };
+    }
+
+    
+    updateTag("posts");
+    revalidatePath("/admin/posts");
+    return { success: true };
+  } catch (error) {
+    return {
+      success: false,
+      error: "Network Error",
+    };
+  }
+}
+
 export async function uploadCover(file: File) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("access_token")?.value;
-  const res = await fetch(`${process.env.API_URL}/uploads/cover`, {
-    method: "POST",
+  const res = await authenticatedFetch("uploads/cover", "POST", {
     headers: {
       "Content-Type": file.type,
-      Authorization: `Bearer ${token}`,
     },
     body: file,
   });

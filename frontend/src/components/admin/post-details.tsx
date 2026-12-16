@@ -10,22 +10,22 @@ import { FileText } from "lucide-react";
 import { InputInlineStart } from "../common/InputGroup";
 import { useFormContext } from "react-hook-form";
 import { Button } from "../ui/button";
-import { PostFormValues } from "@/types";
+import { UpdatePostValues } from "@/types";
 import ContentField from "./content-field";
 
 function PostDetails({
   onSubmit,
+  mode,
 }: {
-  onSubmit: (data: PostFormValues, published: boolean) => Promise<void>;
+  onSubmit: (data: UpdatePostValues, published: boolean) => Promise<void>;
+  mode: "create" | "edit";
 }) {
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useFormContext<PostFormValues>();
-  
+  } = useFormContext<UpdatePostValues>();
 
-  
   return (
     <Card className="border-border/70 shadow-sm">
       {/* header */}
@@ -50,7 +50,6 @@ function PostDetails({
         <InputInlineStart
           element="input"
           label="Post Title"
-          required
           id="title"
           placeholder="Enter your post title..."
           error={errors.title?.message}
@@ -77,7 +76,7 @@ function PostDetails({
           {...register("excerpt")}
         />
         {/* content */}
-        <ContentField/>
+        <ContentField />
         <div className="flex items-center gap-2">
           <Button
             onClick={handleSubmit((data) => onSubmit(data, false))}
@@ -85,7 +84,13 @@ function PostDetails({
             disabled={isSubmitting}
             variant={"outline"}
           >
-            {isSubmitting ? "Save as Draft" : "Save Draft"}
+            {mode === "create"
+              ? isSubmitting
+                ? "Save as Draft"
+                : "Save Draft"
+              : isSubmitting
+                ? "Save as Changes"
+                : "Save Changes"}
           </Button>
           <Button
             onClick={handleSubmit((data) => onSubmit(data, true))}
@@ -93,7 +98,13 @@ function PostDetails({
             disabled={isSubmitting}
             variant={"default"}
           >
-            {isSubmitting ? "Publishing..." : "Publish"}
+            {mode === "create"
+              ? isSubmitting
+                ? "Publishing..."
+                : "Publish"
+              : isSubmitting
+                ? "Updating..."
+                : "Update"}
           </Button>
         </div>
       </CardContent>

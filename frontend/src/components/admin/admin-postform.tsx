@@ -3,43 +3,60 @@ import React, { useState } from "react";
 import PostDetails from "./post-details";
 import { FormProvider, useForm } from "react-hook-form";
 import CategoryCard from "./category-card";
-import { Category, PostFormValues } from "@/types";
+import { Category, CreatePostValues, Post, UpdatePostValues } from "@/types";
 import CoverImageCard from "./cover-image-card";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { createPostSchema } from "@/app/schema";
-import { createPost, uploadCover } from "@/lib/actions/admin";
-import ContentField from "./content-field";
+import { createPostSchema, updatePostSchema } from "@/app/schema";
+import { createPost, updatePost, uploadCover } from "@/lib/actions/admin";
 import { toast } from "../ui/toast";
+import slugify from "slugify";
 
-function AdminPostform({ categories }: { categories: Category[] }) {
-  // const [isPublished,setIsPublished] = useState<boolean>(false)
-  const methods = useForm<PostFormValues>({
-    resolver: zodResolver(createPostSchema),
+type AdminPostformProps = {
+  categories: Category[];
+} & ({ mode: "create"; post: never } | { mode: "edit"; post: Post });
+
+function AdminPostform({ categories, post, mode }: AdminPostformProps) {
+  const isEdit = mode === "edit";
+  const methods = useForm<UpdatePostValues>({
+    resolver: zodResolver(isEdit ? updatePostSchema : createPostSchema),
     defaultValues: {
-      title: "",
-      slug: "",
-      excerpt: "",
-      content: "",
-      categoryId: "",
-      coverImage: undefined,
+      title: post?.title ?? "",
+      slug: post?.slug ?? "",
+      excerpt: post?.excerpt ?? "",
+      content: post?.content ?? "",
+      categoryId: post?.categoryId ? String(post?.categoryId) : "",
+      coverImage: post?.coverImage ?? undefined,
     },
   });
 
-  const onSubmit = async (data: PostFormValues, published: boolean) => { 
+  const onSubmit = async (data: UpdatePostValues, published: boolean) => {
     try {
-      const urlImage = await uploadCover(data.coverImage);
-      const result = await createPost({
-        ...data,
-        coverImage: urlImage,
-        published,
-      });
+      const coverImage =
+        data.coverImage instanceof File
+          ? await uploadCover(data.coverImage)
+          : data.coverImage; // if cover type === file => upload ; else type coevr === string -> cover;
+
+      const result =
+        mode === "create"
+          ? await createPost({
+              ...data,
+              coverImage,
+              published,
+            })
+          : await updatePost({ ...data, coverImage, published }, post.id);
+
+
+          
       if (!result.success) {
-        toast.add({title:"Error", description: result.error, type: "error"});
-        return
+        toast.add({ title: "Error", description: result.error, type: "error" });
+        return;
       }
       toast.add({
-        title: "Post created",
-        description: "Your post has been created successfully.",
+        title: mode === "create" ? "Post created" : "Post update ",
+        description:
+          mode === "create"
+            ? "Your post has been created successfully."
+            : "Your post has been updated successfully.",
         type: "success",
       });
     } catch (error) {
@@ -55,13 +72,15 @@ function AdminPostform({ categories }: { categories: Category[] }) {
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
           {/* Left-side */}
           <div className="min-w-0 space-y-6 xl:col-span-8">
-            <PostDetails onSubmit={onSubmit} />
+            <PostDetails onSubmit={onSubmit} mode={mode} />
           </div>
 
           <div className="min-w-0 space-y-6 xl:col-span-4">
             {/* Publishing / Category / Cover Image */}
             <CategoryCard categories={categories} />
-            <CoverImageCard />
+            <CoverImageCard
+              url={mode === "edit" ? post.coverImage : undefined}
+            />
           </div>
         </div>
       </form>

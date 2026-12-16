@@ -1,5 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { notFound } from "next/navigation";
+import { authenticatedFetch } from "./api/client";
 
 export async function getPosts(page: number, limit: number) {
   "use cache";
@@ -15,7 +16,7 @@ export async function getPosts(page: number, limit: number) {
 export async function getCategories() {
   "use cache";
   cacheLife("days");
-  cacheTag("categories")
+  cacheTag("categories");
   const res = await fetch(`${process.env.API_URL}/categories`);
   const categories = await res.json();
   return categories;
@@ -49,9 +50,7 @@ export async function getCategoryBySlug(slug: string) {
   "use cache";
   cacheLife("days");
   cacheTag("categories");
-  const res = await fetch(
-    `${process.env.API_URL}/categories/${slug}`,
-  );
+  const res = await fetch(`${process.env.API_URL}/categories/${slug}`);
   if (res.status === 404) {
     notFound();
   }
@@ -82,6 +81,42 @@ export async function getCategoryPosts(
   return posts;
 }
 
+export async function getPostsAdmin() {
+  try {
+    const res = await authenticatedFetch("admin/posts", "GET");
+    if (!res.ok) {
+      return {
+        success: false,
+        error: `Failed to fetch admin posts: ${res.status}`,
+      };
+    }
 
+    const posts = await res.json();
+    return { success: true, data: posts };
+  } catch (error) {
+    return {
+      success: false,
+      error: "Unable to load admin posts",
+    };
+  }
+}
 
-
+export async function getPostAdminById(postId:string) {
+  try {
+    const id = Number(postId);
+    const res = await authenticatedFetch(`admin/posts/${id}`, "GET");
+    if (!res.ok) {
+      return {
+        success: false,
+        error: `Failed to fetch admin post: ${res.status}`,
+      };
+    }
+    const post = await res.json();
+    return { success: true, data: post };
+  } catch (error) {
+    return {
+      success: false,
+      error: "Unable to load admin post",
+    };
+  }
+}
