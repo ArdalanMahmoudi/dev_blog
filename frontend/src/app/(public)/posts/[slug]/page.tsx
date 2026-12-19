@@ -1,13 +1,13 @@
-import { getPostBySlug } from "@/lib/api";
 import { MessagesSquare } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
-import { formatDate } from "@/lib/helper";
+import { formatDate } from "@/lib/utils";
 import { Post } from "@/types";
 import { FormComment } from "./_components/CommentForm";
 import MainContent from "@/components/layout/MainContent";
 import CommentList from "./_components/CommentList";
+import { getPostBySlug } from "@/lib/api/posts";
 
 async function PostPage({ params }) {
   const { slug } = await params;

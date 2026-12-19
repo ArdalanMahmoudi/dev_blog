@@ -1,19 +1,22 @@
 "use client";
-import React, { useState } from "react";
 import PostDetails from "./post-details";
 import { FormProvider, useForm } from "react-hook-form";
 import CategoryCard from "./category-card";
-import { Category, CreatePostValues, Post, UpdatePostValues } from "@/types";
+import { Category, Post, UpdatePostValues } from "@/types";
 import CoverImageCard from "./cover-image-card";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createPostSchema, updatePostSchema } from "@/app/schema";
-import { createPost, updatePost, uploadCover } from "@/lib/actions/admin";
+import {
+  createPost,
+  deleteCover,
+  updatePost,
+  uploadCover,
+} from "@/lib/actions/admin";
 import { toast } from "../ui/toast";
-import slugify from "slugify";
 
 type AdminPostformProps = {
   categories: Category[];
-} & ({ mode: "create"; post: never } | { mode: "edit"; post: Post });
+} & ({ mode: "create"; post: never } | { mode: "edit"; post?: Post });
 
 function AdminPostform({ categories, post, mode }: AdminPostformProps) {
   const isEdit = mode === "edit";
@@ -30,25 +33,35 @@ function AdminPostform({ categories, post, mode }: AdminPostformProps) {
   });
 
   const onSubmit = async (data: UpdatePostValues, published: boolean) => {
+    let uploadImageUrl: string | null = null;
     try {
-      const coverImage =
+      const urlImage =
         data.coverImage instanceof File
-          ? await uploadCover(data.coverImage)
+          ? (uploadImageUrl = await uploadCover(data.coverImage))
           : data.coverImage; // if cover type === file => upload ; else type coevr === string -> cover;
 
       const result =
         mode === "create"
           ? await createPost({
               ...data,
-              coverImage,
+              coverImage: urlImage,
               published,
             })
-          : await updatePost({ ...data, coverImage, published }, post.id);
+          : await updatePost(
+              { ...data, coverImage: urlImage, published },
+              post.id,
+            );
 
-
-          
       if (!result.success) {
         toast.add({ title: "Error", description: result.error, type: "error" });
+        await deleteCover(urlImage);
+        if (uploadImageUrl) {
+          try {
+            await deleteCover(uploadImageUrl);
+          } catch (error) {
+            console.error("Image delete failed: ", error);
+          }
+        }
         return;
       }
       toast.add({
@@ -59,10 +72,22 @@ function AdminPostform({ categories, post, mode }: AdminPostformProps) {
             : "Your post has been updated successfully.",
         type: "success",
       });
+
+      if (mode === "create") {
+        methods.reset({
+          title: "",
+          excerpt: "",
+          categoryId: "",
+          content: "",
+          coverImage: undefined,
+          slug:""
+        });
+      }
     } catch (error) {
       console.error(error);
     }
   };
+
   return (
     <FormProvider {...methods}>
       <form

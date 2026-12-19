@@ -4,7 +4,8 @@ import { HeroSlider } from "./_components/HeroSlider";
 import { Suspense } from "react";
 import PostList from "../../components/common/PostList";
 import { PostsSkeleton } from "./_components/PostsSkeleton";
-import { getPosts } from "@/lib/api";
+import { getPosts } from "@/lib/api/posts";
+
 
 const LIMIT = 4;
 const pageNumber = 1

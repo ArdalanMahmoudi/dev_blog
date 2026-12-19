@@ -9,21 +9,22 @@ export default function PostsEmptyState() {
         <FileText className="size-7 text-muted-foreground" />
       </div>
 
-      <h3 className="text-lg font-semibold tracking-tight">
-        No posts yet
-      </h3>
+      <h3 className="text-lg font-semibold tracking-tight">No posts yet</h3>
 
       <p className="mt-2 max-w-sm text-sm leading-6 text-muted-foreground">
-        You haven't created any posts yet. Start sharing your ideas
-        with the world by creating your first post.
+        You haven't created any posts yet. Start sharing your ideas with the
+        world by creating your first post.
       </p>
 
-      <Button asChild className="mt-6">
-        <Link href="/admin/posts/new">
-          <Plus className="mr-2 size-4" />
-          Create your first post
-        </Link>
-      </Button>
+      <Button
+        render={
+          <Link href="/admin/posts/new">
+            <Plus className="mr-2 size-4" />
+            Create your first post
+          </Link>
+        }
+        className="mt-6"
+      ></Button>
     </div>
   );
 }

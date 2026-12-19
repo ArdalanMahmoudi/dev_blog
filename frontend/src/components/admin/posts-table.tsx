@@ -1,4 +1,4 @@
-import React from "react";
+"use client";
 import {
   Table,
   TableBody,
@@ -21,8 +21,43 @@ import { Button } from "../ui/button";
 import { MoreHorizontalIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import Link from "next/link";
 import PostsEmptyState from "./posts-empty-state";
+import ConfirmDialog from "../common/ConfirmDialog";
+import { deletePost } from "@/lib/actions/admin";
+import { toast } from "../ui/toast";
+import React from "react";
 
 function PostsTable({ posts }: { posts: Post[] }) {
+  const [isPending, setIsPending] = React.useState(false);
+  const deletePostHandler = async (postId: number) => {
+    try {
+      setIsPending(true);
+      if (!postId) return;
+      const result = await deletePost(postId);
+      if (!result.success) {
+        toast.add({
+          title: "Error",
+          description: result.error,
+          type: "error",
+        });
+        setIsPending(false);
+        return;
+      }
+      toast.add({
+        title: "Post Deleted",
+        description: "Your post has been deleted successfully.",
+        type: "success",
+      });
+      setIsPending(false);
+    } catch {
+      toast.add({
+        title: "Error",
+        description: "Network Error",
+        type: "error",
+      });
+    } finally {
+      setIsPending(false);
+    }
+  };
   return (
     <div className="rounded-md border">
       <Table>
@@ -37,7 +72,7 @@ function PostsTable({ posts }: { posts: Post[] }) {
         </TableHeader>
         <TableBody>
           {posts.length === 0 ? (
-            <PostsEmptyState/>
+            <PostsEmptyState />
           ) : (
             posts.map((p) => (
               <TableRow key={p.id}>
@@ -99,13 +134,21 @@ function PostsTable({ posts }: { posts: Post[] }) {
                         Edit
                       </DropdownMenuItem>
 
-                      <DropdownMenuItem
-                        className="text-destructive focus:text-destructive"
-                        // onSelect={() => onDelete(p.id)}
+                      <ConfirmDialog
+                        title="Delete Post?"
+                        description="Are you sure you want to delete this post? This action cannot be undone."
+                        confirmText="Delete Post"
+                        isPending={isPending}
+                        onConfirm={() => deletePostHandler(p.id)}
                       >
-                        <Trash2Icon className="mr-2 size-4" />
-                        Delete
-                      </DropdownMenuItem>
+                        <Button
+                          onSelect={(e) => e.preventDefault()}
+                          className="text-destructive focus:text-destructive hover:text-destructive w-full flex justify-start bg-transparent focus:bg-destructive/10! hover:bg-destructive/10"
+                        >
+                          <Trash2Icon className="mr-2 size-4 " />
+                          Delete
+                        </Button>
+                      </ConfirmDialog>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </TableCell>

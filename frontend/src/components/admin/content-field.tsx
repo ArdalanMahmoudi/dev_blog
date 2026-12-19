@@ -1,4 +1,4 @@
-import { PostFormValues } from "@/types";
+import { UpdatePostValues } from "@/types";
 import ReactMarkdown from "react-markdown";
 import React from "react";
 import { useFormContext, useWatch } from "react-hook-form";
@@ -9,7 +9,7 @@ function ContentField() {
     register,
     control,
     formState: { errors },
-  } = useFormContext<PostFormValues>();
+  } = useFormContext<UpdatePostValues>();
   const content = useWatch({ control, name: "content" });
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

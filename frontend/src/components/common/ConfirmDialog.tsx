@@ -20,6 +20,7 @@ type ConfirmDialogProps = {
   description: string;
   confirmText?: string;
   cancelText?: string;
+  isPending: boolean;
   onConfirm: () => void;
 };
 
@@ -29,11 +30,14 @@ function ConfirmDialog({
   description,
   confirmText = "Confirm",
   cancelText = "Cancel",
+  isPending,
   onConfirm,
 }: ConfirmDialogProps) {
   return (
     <AlertDialog>
-      <AlertDialogTrigger asChild className={"flex-1"}>{children}</AlertDialogTrigger>
+      <AlertDialogTrigger  className={"flex-1 w-full"}>
+        {children}
+      </AlertDialogTrigger>
 
       <AlertDialogContent>
         <AlertDialogHeader>
@@ -47,6 +51,7 @@ function ConfirmDialog({
 
           <AlertDialogAction
             onClick={onConfirm}
+            disabled={isPending}
             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
           >
             {confirmText}

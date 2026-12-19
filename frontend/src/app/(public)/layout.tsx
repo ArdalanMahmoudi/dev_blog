@@ -1,6 +1,7 @@
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
-import { getCategories } from "@/lib/api";
+import { getCategories } from "@/lib/api/posts";
+
 import React from "react";
 
 async function layout({ children }: { children: React.ReactNode }) {

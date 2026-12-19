@@ -22,7 +22,6 @@ export async function createPost(
       return { success: false, error: "Failed to create post " };
     }
     updateTag("posts");
-    revalidatePath("/admin/posts");
     return { success: true };
   } catch (error) {
     return { success: false, error: "Network error" };
@@ -36,7 +35,6 @@ export async function updatePost(
   },
   id: number,
 ): Promise<HandlerPostResult> {
-  
   try {
     const result = await authenticatedFetch(`admin/posts/${id}`, "PATCH", {
       headers: {
@@ -45,18 +43,36 @@ export async function updatePost(
       body: JSON.stringify(data),
     });
     if (!result.ok) {
-      return { success: false, error: `Failed to update post${result.status}` };
+      return { success: false, error: "Failed to update post" };
     }
 
-    
     updateTag("posts");
-    revalidatePath("/admin/posts");
     return { success: true };
-  } catch (error) {
+  } catch  {
     return {
       success: false,
       error: "Network Error",
     };
+  }
+}
+
+export async function deletePost(id: number):Promise<HandlerPostResult> {
+  try {
+    const res = await authenticatedFetch(`admin/posts/${id}`, "DELETE", {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    if (!res.ok) {
+      return {success:false, error:'Failed to delete post'}
+    }
+    updateTag("posts")
+    return {success:true}
+  } catch  {
+    return {
+      success:false,
+      error:"Network Error"
+    }
   }
 }
 
@@ -74,4 +90,14 @@ export async function uploadCover(file: File) {
 
   const data = await res.json();
   return data.url;
+}
+
+export async function deleteCover(url: string) {
+  const res = await authenticatedFetch("uploads/cover", "DELETE", {
+    body: JSON.stringify(url),
+  });
+  if (!res.ok) {
+    return { success: false, error: "Failed to delete cover" };
+  }
+  return { success: true };
 }

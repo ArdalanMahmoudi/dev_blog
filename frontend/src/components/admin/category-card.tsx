@@ -9,13 +9,13 @@ import {
 import { FolderOpenIcon } from "lucide-react";
 import { Field, FieldLabel } from "../ui/field";
 import { Controller, useFormContext } from "react-hook-form";
-import { Category, PostFormValues } from "@/types";
+import { Category, UpdatePostValues } from "@/types";
 
 function CategoryCard({ categories }: { categories: Category[] }) {
   const {
     control,
     formState: { errors },
-  } = useFormContext<PostFormValues>();
+  } = useFormContext<UpdatePostValues>();
   return (
     <Card className="border border-border/70 shadow-sm">
       {/* header */}

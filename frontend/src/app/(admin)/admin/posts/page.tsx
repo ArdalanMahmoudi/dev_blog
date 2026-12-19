@@ -1,5 +1,5 @@
 import PostsTable from "@/components/admin/posts-table";
-import { getPostsAdmin } from "@/lib/api";
+import { getPostsAdmin } from "@/lib/api/posts";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import React from "react";

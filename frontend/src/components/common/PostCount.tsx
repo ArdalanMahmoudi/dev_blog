@@ -1,5 +1,5 @@
-import { getCountPostPublished } from '@/lib/api'
-import React from 'react'
+import { getCountPostPublished } from "@/lib/api/posts"
+
 
 async function PostCount() {
     const postsCount = await getCountPostPublished()

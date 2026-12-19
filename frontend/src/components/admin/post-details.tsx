@@ -56,15 +56,18 @@ function PostDetails({
           {...register("title")}
         />
         {/* slug */}
-        <InputInlineStart
-          element="input"
-          label="Slug"
-          id="slug"
-          placeholder="your-post-slug"
-          error={errors.slug?.message}
-          caption="This will be used in your post URL."
-          {...register("slug")}
-        />
+        {mode === "edit" && (
+          <InputInlineStart
+            element="input"
+            label="Slug"
+            id="slug"
+            placeholder="your-post-slug"
+            error={errors.slug?.message}
+            caption="This will be used in your post URL."
+            {...register("slug")}
+          />
+        )}
+
         {/* excerpt */}
         <InputInlineStart
           element="textarea"
