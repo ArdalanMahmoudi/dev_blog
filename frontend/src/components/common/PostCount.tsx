@@ -1,4 +1,4 @@
-import { getCountPostPublished } from "@/lib/api/posts"
+import { getCountPostPublished } from "@/lib/api/admin"
 
 
 async function PostCount() {

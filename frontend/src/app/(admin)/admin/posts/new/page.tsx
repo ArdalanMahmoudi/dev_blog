@@ -1,7 +1,7 @@
 import AdminPostform from "@/components/admin/admin-postform";
 import PostDetails from "@/components/admin/post-details";
 import { Button } from "@/components/ui/button";
-import { getCategories } from "@/lib/api/posts";
+import { getCategories } from "@/lib/api/admin";
 
 
 async function NewPostPage() {
@@ -26,7 +26,7 @@ async function NewPostPage() {
       </div>
       {/* admin-postform */}
       <div className="xl:col-span-12">
-        <AdminPostform categories={categories} mode="create" />
+        <AdminPostform categories={categories} mode="create"  />
       </div>
     </div>
   );

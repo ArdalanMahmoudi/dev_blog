@@ -1,6 +1,6 @@
 import AdminPostform from "@/components/admin/admin-postform";
 import { Button } from "@/components/ui/button";
-import { getCategories, getPostAdminById } from "@/lib/api/posts";
+import { getCategories, getPostAdminById } from "@/lib/api/admin";
 
 
 async function EditPage({ params }: { params: Promise<{ id: string }> }) {

@@ -101,7 +101,7 @@ export async function getPostsAdmin() {
   }
 }
 
-export async function getPostAdminById(postId:string) {
+export async function getPostAdminById(postId: string) {
   try {
     const id = Number(postId);
     const res = await authenticatedFetch(`admin/posts/${id}`, "GET");
@@ -109,6 +109,45 @@ export async function getPostAdminById(postId:string) {
       return {
         success: false,
         error: `Failed to fetch admin post: ${res.status}`,
+      };
+    }
+    const post = await res.json();
+    return { success: true, data: post };
+  } catch (error) {
+    return {
+      success: false,
+      error: "Unable to load admin post",
+    };
+  }
+}
+
+export async function getCategoriesAdmin() {
+  try {
+    const res = await authenticatedFetch("admin/category", "GET");
+    if (!res.ok) {
+      return {
+        success: false,
+        error: `Failed to fetch admin posts: ${res.status}`,
+      };
+    }
+    const categories = await res.json();
+    return { success: true, data: categories };
+  } catch (error) {
+    return {
+      success: false,
+      error: "Unable to load admin posts",
+    };
+  }
+}
+
+export async function getCategoryById(catId: string) {
+  try {
+    const id = Number(catId);
+    const res = await authenticatedFetch(`admin/category/${id}`, "GET");
+    if (!res.ok) {
+      return {
+        success: false,
+        error: `Failed to fetch admin category: ${res.status}`,
       };
     }
     const post = await res.json();

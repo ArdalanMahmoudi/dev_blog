@@ -25,6 +25,8 @@ function PostDetails({
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useFormContext<UpdatePostValues>();
+  
+  const errorList= Object.entries(errors).map(([field,message]) => ({field, message:message.message}))
 
   return (
     <Card className="border-border/70 shadow-sm">
@@ -44,7 +46,7 @@ function PostDetails({
           </CardDescription>
         </div>
       </CardHeader>
-
+    
       <CardContent className="space-y-6 p-6">
         {/* title */}
         <InputInlineStart
@@ -80,6 +82,17 @@ function PostDetails({
         />
         {/* content */}
         <ContentField />
+        <div className="flex flex-col gap-4">
+
+        <ul className="list-disc">
+          {errorList.map((error) => (
+            <li key={error.field} className="text-start text-destructive font-mono">{error.message}</li>
+          ))}
+        </ul>
+
+
+        
+        
         <div className="flex items-center gap-2">
           <Button
             onClick={handleSubmit((data) => onSubmit(data, false))}
@@ -109,6 +122,7 @@ function PostDetails({
                 ? "Updating..."
                 : "Update"}
           </Button>
+        </div>
         </div>
       </CardContent>
     </Card>

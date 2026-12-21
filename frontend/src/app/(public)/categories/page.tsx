@@ -1,7 +1,8 @@
 import MainContent from '@/components/layout/MainContent'
 import React from 'react'
 import CategoryCard from './_components/CategoryCard'
-import { getCategories } from '@/lib/api'
+import { getCategories } from '@/lib/api/admin'
+
 
 async function CategoriesPage() {
   const categories = await getCategories()

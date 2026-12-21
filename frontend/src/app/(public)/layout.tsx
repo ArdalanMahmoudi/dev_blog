@@ -1,6 +1,6 @@
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
-import { getCategories } from "@/lib/api/posts";
+import { getCategories } from "@/lib/api/admin";
 
 import React from "react";
 

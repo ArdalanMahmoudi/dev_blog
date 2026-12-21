@@ -1,4 +1,4 @@
-import { formatDate } from "@/lib/helper";
+import { formatDate } from "@/lib/utils";
 import { PostCardProp } from "@/types";
 import { MessagesSquare } from "lucide-react";
 import Image from "next/image";

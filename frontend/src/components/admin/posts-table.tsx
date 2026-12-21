@@ -22,13 +22,13 @@ import { MoreHorizontalIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import Link from "next/link";
 import PostsEmptyState from "./posts-empty-state";
 import ConfirmDialog from "../common/ConfirmDialog";
-import { deletePost } from "@/lib/actions/admin";
+import { deleteCover, deletePost } from "@/lib/actions/admin";
 import { toast } from "../ui/toast";
 import React from "react";
 
 function PostsTable({ posts }: { posts: Post[] }) {
   const [isPending, setIsPending] = React.useState(false);
-  const deletePostHandler = async (postId: number) => {
+  const deletePostHandler = async (postId: number, coverImage:string | null) => {
     try {
       setIsPending(true);
       if (!postId) return;
@@ -42,12 +42,20 @@ function PostsTable({ posts }: { posts: Post[] }) {
         setIsPending(false);
         return;
       }
+      if (coverImage) {
+        try {
+          await deleteCover(coverImage)
+        } catch  {
+          console.error("cover delete failed");
+        }
+      }
+
       toast.add({
         title: "Post Deleted",
         description: "Your post has been deleted successfully.",
         type: "success",
       });
-      setIsPending(false);
+
     } catch {
       toast.add({
         title: "Error",
@@ -139,7 +147,7 @@ function PostsTable({ posts }: { posts: Post[] }) {
                         description="Are you sure you want to delete this post? This action cannot be undone."
                         confirmText="Delete Post"
                         isPending={isPending}
-                        onConfirm={() => deletePostHandler(p.id)}
+                        onConfirm={() => deletePostHandler(p.id, p.coverImage)}
                       >
                         <Button
                           onSelect={(e) => e.preventDefault()}

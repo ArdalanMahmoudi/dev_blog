@@ -22,6 +22,7 @@ function LoginForm() {
     defaultValues: { email: "", password: "" },
     resolver: zodResolver(loginSchema),
   });
+  const [isRedirecting, setIsRedirecting] = React.useState(false);
 
   const onSubmit = async (data: LoginFormValues) => {
     const result = await loginUser(data);
@@ -60,6 +61,7 @@ function LoginForm() {
       title: "Welcome Back!",
       description: "You have successfully logged in.",
     });
+    setIsRedirecting(true);
 
     router.push("/");
   };
@@ -124,10 +126,10 @@ function LoginForm() {
 
           <Button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isRedirecting}
             className="mt-2 h-12 w-full cursor-pointer rounded-lg text-sm font-semibold tracking-wide shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
           >
-            {isSubmitting ? "LoggedIn..." : "Login"}
+            {isRedirecting ? "LoggedIn..." : "Login"}
           </Button>
         </form>
 

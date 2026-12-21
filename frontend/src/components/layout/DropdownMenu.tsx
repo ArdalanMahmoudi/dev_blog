@@ -23,6 +23,7 @@ export function NavDropdown({ categories }: { categories: Category[] }) {
               href={"/categories"}
               activeClassName="text-primary!"
               className="text-muted-foreground hover:text-accent-foreground uppercase font-mono text-lg leading-[1.9]  px-2 py-7"
+              exact={false}
             >
               Categories
             </ActiveLink>

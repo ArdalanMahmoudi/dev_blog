@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode } from "react";
+import React, { ReactNode } from "react";
 
 import {
   AlertDialog,
@@ -33,8 +33,9 @@ function ConfirmDialog({
   isPending,
   onConfirm,
 }: ConfirmDialogProps) {
+  const [open, setOpen] = React.useState(false);
   return (
-    <AlertDialog>
+    <AlertDialog  open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger  className={"flex-1 w-full"}>
         {children}
       </AlertDialogTrigger>
@@ -50,7 +51,10 @@ function ConfirmDialog({
           <AlertDialogCancel>{cancelText}</AlertDialogCancel>
 
           <AlertDialogAction
-            onClick={onConfirm}
+            onClick={() => {
+  onConfirm();
+  setOpen(false);
+}}
             disabled={isPending}
             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
           >

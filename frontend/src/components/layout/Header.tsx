@@ -38,6 +38,7 @@ function Header({categories}:{categories:Category[]}) {
                   activeClassName="text-primary!"
                   href={"/"}
                   className="text-muted-foreground hover:text-accent-foreground px-2 py-7"
+                  exact={false}
                 >
                   Home
                 </ActiveLink>
@@ -51,6 +52,7 @@ function Header({categories}:{categories:Category[]}) {
                   activeClassName="text-primary"
                   href={"/about"}
                   className="text-muted-foreground hover:text-accent-foreground px-2 py-7"
+                  exact={false}
                 >
                   About
                 </ActiveLink>
@@ -60,6 +62,7 @@ function Header({categories}:{categories:Category[]}) {
                   activeClassName="text-primary"
                   href={"/contact"}
                   className="text-muted-foreground hover:text-accent-foreground px-2 py-7"
+                exact={false}
                 >
                   Contact
                 </ActiveLink>

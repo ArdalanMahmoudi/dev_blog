@@ -7,7 +7,7 @@ import { Post } from "@/types";
 import { FormComment } from "./_components/CommentForm";
 import MainContent from "@/components/layout/MainContent";
 import CommentList from "./_components/CommentList";
-import { getPostBySlug } from "@/lib/api/posts";
+import { getPostBySlug } from "@/lib/api/admin";
 
 async function PostPage({ params }) {
   const { slug } = await params;

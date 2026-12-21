@@ -19,7 +19,7 @@ function ContentField() {
         label="Content"
         id="content"
         placeholder="Write a content of your post..."
-        error={errors.excerpt?.message}
+        error={errors.content?.message}
         caption="A short summary that content your article."
       />
       <div className="prose h-96 overflow-auto">

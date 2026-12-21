@@ -54,7 +54,6 @@ function AdminPostform({ categories, post, mode }: AdminPostformProps) {
 
       if (!result.success) {
         toast.add({ title: "Error", description: result.error, type: "error" });
-        await deleteCover(urlImage);
         if (uploadImageUrl) {
           try {
             await deleteCover(uploadImageUrl);
@@ -80,9 +79,10 @@ function AdminPostform({ categories, post, mode }: AdminPostformProps) {
           categoryId: "",
           content: "",
           coverImage: undefined,
-          slug:""
+          slug: "",
         });
       }
+      uploadImageUrl = null;
     } catch (error) {
       console.error(error);
     }

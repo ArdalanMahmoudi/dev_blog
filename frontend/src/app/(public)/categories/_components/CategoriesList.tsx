@@ -1,7 +1,7 @@
 import { PaginationDemo } from "@/components/common/Pagination";
-import { getCategoryPosts } from "@/lib/api";
 import EmptyPosts from "@/components/common/EmptyPosts";
 import PostCard from "./PostCard";
+import { getCategoryPosts } from "@/lib/api/admin";
 
 const LIMIT = 10;
 async function CategoriesList({ params, searchParams }) {

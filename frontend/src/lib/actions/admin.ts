@@ -1,6 +1,6 @@
 "use server";
 import { CreatePostValues, UpdatePostValues } from "@/types";
-import { revalidatePath, updateTag } from "next/cache";
+import { updateTag } from "next/cache";
 import { authenticatedFetch } from "../api/client";
 
 type HandlerPostResult = { success: true } | { success: false; error: string };
@@ -48,7 +48,7 @@ export async function updatePost(
 
     updateTag("posts");
     return { success: true };
-  } catch  {
+  } catch {
     return {
       success: false,
       error: "Network Error",
@@ -56,7 +56,7 @@ export async function updatePost(
   }
 }
 
-export async function deletePost(id: number):Promise<HandlerPostResult> {
+export async function deletePost(id: number): Promise<HandlerPostResult> {
   try {
     const res = await authenticatedFetch(`admin/posts/${id}`, "DELETE", {
       headers: {
@@ -64,15 +64,15 @@ export async function deletePost(id: number):Promise<HandlerPostResult> {
       },
     });
     if (!res.ok) {
-      return {success:false, error:'Failed to delete post'}
+      return { success: false, error: "Failed to delete post" };
     }
-    updateTag("posts")
-    return {success:true}
-  } catch  {
+    updateTag("posts");
+    return { success: true };
+  } catch {
     return {
-      success:false,
-      error:"Network Error"
-    }
+      success: false,
+      error: "Network Error",
+    };
   }
 }
 
@@ -94,10 +94,82 @@ export async function uploadCover(file: File) {
 
 export async function deleteCover(url: string) {
   const res = await authenticatedFetch("uploads/cover", "DELETE", {
-    body: JSON.stringify(url),
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ url }),
   });
   if (!res.ok) {
     return { success: false, error: "Failed to delete cover" };
   }
   return { success: true };
+}
+
+export async function createCategory(name: string): Promise<HandlerPostResult> {
+  try {
+    const result = await authenticatedFetch("admin/category", "POST", {
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ name }),
+    });
+    if (!result.ok) {
+      return { success: false, error: `HTTP ${result.status}` };
+    }
+    updateTag("categories");
+    return { success: true };
+  } catch (error) {
+    console.error(error);
+
+    return {
+      success: false,
+      error: "Network Error",
+    };
+  }
+}
+
+export async function deleteCategory(id: number) {
+  try {
+    const res = await authenticatedFetch(`admin/category/${id}`, "DELETE", {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    if (res.status === 409) {
+      return {
+        success: false,
+        error:
+          "This category is assigned to one or more posts. Please reassign those posts to another category before deleting it.",
+      };
+    }
+    if (!res.ok) {
+      return { success: false, error: "Failed to delete Category" };
+    }
+    updateTag("categories");
+    return { success: true };
+  } catch (error) {
+    return {
+      success: false,
+      error: "Network Error",
+    };
+  }
+}
+
+export async function updateCategory(id: number, name: string) {
+  try {
+    const res = await authenticatedFetch(`admin/category/${id}`, "PATCH", {
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ name }),
+    });
+    if (!res.ok) {
+      return { success: false, error: "Failed to update Category" };
+    }
+    updateTag("categories");
+    return { success: true };
+  } catch (error) {
+    return {
+      success: false,
+      error: "Network Error",
+    };
+  }
 }

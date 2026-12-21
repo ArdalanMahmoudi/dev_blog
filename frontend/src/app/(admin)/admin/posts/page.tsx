@@ -1,6 +1,7 @@
 import PostsTable from "@/components/admin/posts-table";
-import { getPostsAdmin } from "@/lib/api/posts";
-import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { getPostsAdmin } from "@/lib/api/admin";
+import { ArrowRight, PlusIcon } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 
@@ -28,13 +29,19 @@ async function PostsPage() {
           </p>
         </div>
 
-        <Link
-          href="/admin/posts"
-          className="group flex shrink-0 items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
-        >
-          View All
-          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-        </Link>
+        <div className="flex items-center gap-3">
+          <Button render={<Link href="/admin/posts/new" />}>
+            <PlusIcon className="size-4" />
+            New Post
+          </Button>
+          <Link
+            href="/admin/posts"
+            className="group flex shrink-0 items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+          >
+            View All
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
       </div>
       {/* data-table */}
       <PostsTable posts={result.data} />
