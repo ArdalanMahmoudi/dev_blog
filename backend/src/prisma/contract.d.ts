@@ -331,7 +331,7 @@ export namespace Models {
     updatedAt: FieldOutputTypes['public']['Post']['updatedAt'];
     author: public_User;
     category: public_Category;
-    tags: public_PostsOnTags[];
+    tags: public_Tag[];
     readonly [RelationKeys]?: 'author' | 'category' | 'tags';
   };
   export type public_PostsOnTags = {
@@ -345,7 +345,7 @@ export namespace Models {
     id: FieldOutputTypes['public']['Tag']['id'];
     name: FieldOutputTypes['public']['Tag']['name'];
     slug: FieldOutputTypes['public']['Tag']['slug'];
-    posts: public_PostsOnTags[];
+    posts: public_Post[];
     readonly [RelationKeys]?: 'posts';
   };
   export type public_User = {
@@ -846,14 +846,18 @@ type ContractBase = Omit<
                 };
               };
               readonly tags: {
-                readonly to: {
-                  readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'PostsOnTags';
-                };
-                readonly cardinality: '1:N';
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'Tag' };
+                readonly cardinality: 'N:M';
                 readonly on: {
                   readonly localFields: readonly ['id'];
                   readonly targetFields: readonly ['postId'];
+                };
+                readonly through: {
+                  readonly table: 'PostsOnTags';
+                  readonly namespaceId: 'public';
+                  readonly parentColumns: readonly ['postId'];
+                  readonly childColumns: readonly ['tagId'];
+                  readonly targetColumns: readonly ['id'];
                 };
               };
             };
@@ -933,14 +937,18 @@ type ContractBase = Omit<
             };
             readonly relations: {
               readonly posts: {
-                readonly to: {
-                  readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'PostsOnTags';
-                };
-                readonly cardinality: '1:N';
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'Post' };
+                readonly cardinality: 'N:M';
                 readonly on: {
                   readonly localFields: readonly ['id'];
                   readonly targetFields: readonly ['tagId'];
+                };
+                readonly through: {
+                  readonly table: 'PostsOnTags';
+                  readonly namespaceId: 'public';
+                  readonly parentColumns: readonly ['tagId'];
+                  readonly childColumns: readonly ['postId'];
+                  readonly targetColumns: readonly ['id'];
                 };
               };
             };

@@ -216,7 +216,7 @@
                 }
               },
               "tags": {
-                "cardinality": "1:N",
+                "cardinality": "N:M",
                 "on": {
                   "localFields": [
                     "id"
@@ -225,8 +225,21 @@
                     "postId"
                   ]
                 },
+                "through": {
+                  "childColumns": [
+                    "tagId"
+                  ],
+                  "namespaceId": "public",
+                  "parentColumns": [
+                    "postId"
+                  ],
+                  "table": "PostsOnTags",
+                  "targetColumns": [
+                    "id"
+                  ]
+                },
                 "to": {
-                  "model": "PostsOnTags",
+                  "model": "Tag",
                   "namespace": "public"
                 }
               }
@@ -364,7 +377,7 @@
             },
             "relations": {
               "posts": {
-                "cardinality": "1:N",
+                "cardinality": "N:M",
                 "on": {
                   "localFields": [
                     "id"
@@ -373,8 +386,21 @@
                     "tagId"
                   ]
                 },
+                "through": {
+                  "childColumns": [
+                    "postId"
+                  ],
+                  "namespaceId": "public",
+                  "parentColumns": [
+                    "tagId"
+                  ],
+                  "table": "PostsOnTags",
+                  "targetColumns": [
+                    "id"
+                  ]
+                },
                 "to": {
-                  "model": "PostsOnTags",
+                  "model": "Post",
                   "namespace": "public"
                 }
               }
