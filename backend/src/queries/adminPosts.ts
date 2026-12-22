@@ -44,7 +44,7 @@ export async function deletePost(id: number) {
 }
 
 export async function updatePost(id: number, input: UpdatePost) {
-  const fields = ["title", "slug", "content", "excerpt", "categoryId"] as const;
+  const fields = ["title", "slug", "content", "excerpt", "categoryId", "coverImage"] as const;
   return await db.transaction(async (tx) => {
     const post = await tx.orm.public.Post.where({ id }).first();
     if (!post) return null;
@@ -62,6 +62,7 @@ export async function updatePost(id: number, input: UpdatePost) {
         data.publishedAt = new Date();
       }
     }
+
 
     return await tx.orm.public.Post.where({ id }).update(data);
   });

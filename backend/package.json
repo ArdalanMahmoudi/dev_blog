@@ -14,10 +14,13 @@
   "type": "module",
   "dependencies": {
     "@prisma/orm-postgres": "^8.0.0-rc.24",
+    "@vercel/blob": "^2.9.0",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
     "jsonwebtoken": "^9.0.3",
+    "slugify": "^1.6.9",
     "zod": "^4.6.7"
   },
   "devDependencies": {

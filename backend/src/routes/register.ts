@@ -3,10 +3,11 @@ import { validate } from "../middlewares/validateMiddleware";
 import { verifyUserSchema } from "../schema";
 import { hashPassword } from "../utils/password";
 import { createUser } from "../queries/user";
+import { registerLimiter } from "../middlewares/rateLimiter";
 
 const router = Router();
 
-router.post("/register", validate(verifyUserSchema), async (req, res) => {
+router.post("/register",validate(verifyUserSchema), async (req, res) => {
   const { email, password, name } = req.body;
   try {
     const hashedPassword = await hashPassword(password);

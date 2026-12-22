@@ -6,7 +6,7 @@ export const loginUserSchema = z.object({
 });
 
 export const verifyUserSchema = z.object({
-  name:z.string().trim().min(1).optional(),
+  name: z.string().trim().min(1).optional(),
   email: z.string().toLowerCase().email(),
   password: z.string().min(8),
 });
@@ -14,18 +14,18 @@ export const verifyUserSchema = z.object({
 // ------------Posts---------------
 export const listPostQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
-  limit: z.coerce.number().int().min(1).max(50).default(10)
+  limit: z.coerce.number().int().min(1).max(50).default(10),
 });
 
 // ------------AdminPosts----------
 export const createPostSchema = z.object({
   title: z.string().min(1),
-  slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+  // slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   content: z.string().min(1),
   excerpt: z.string().optional(),
   published: z.boolean().optional(),
-  categoryId: z.number().int().positive(),
-  coverImage:z.url()
+  categoryId: z.coerce.number().int().positive(),
+  coverImage: z.url(),
 });
 
 export const updatePostSchema = z.object({
@@ -36,21 +36,47 @@ export const updatePostSchema = z.object({
     .optional(),
   content: z.string().min(1).optional(),
   excerpt: z.string().optional(),
-  categoryId: z.number().int().positive().optional(),
+  categoryId: z.coerce.number().int().positive(),
   published: z.boolean().optional(),
-  coverImage:z.url().optional()
+  coverImage: z.url().optional(),
 });
 
 // ------------Admin-Category------------
 export const createCategorySchema = z.object({
   name: z.string().min(1),
-  slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
 });
 
 export const updateCategorySchema = z.object({
   name: z.string().min(1).optional(),
-  slug: z
+});
+
+const MAX_SIZE = 4 * 1024 * 1024; // size file
+export const uploadCoverImageSchema = z.object({
+  contentType: z.enum(["image/jpeg", "image/png", "image/webp", "image/avif"]),
+  contentLength: z.coerce.number().int().positive().max(MAX_SIZE),
+});
+export const deleteCoverImageSchema = z.object({
+  url: z
     .string()
-    .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
-    .optional(),
+    .url()
+    .refine(
+      (value) => {
+        try {
+          const parsed = new URL(value);
+          const validatePath =
+            /^\/covers\/[0-9a-f-]{36}\.(jpg|jpeg|png|webp|avif)$/;
+            
+          return (
+            parsed.protocol === "https:" &&
+            parsed.hostname === process.env.BLOB_HOSTNAME &&
+            validatePath.test(parsed.pathname)
+          );
+        } catch {
+          return false;
+        }
+      },
+      {
+        error: "Invalid Image URL",
+      },
+    ),
 });

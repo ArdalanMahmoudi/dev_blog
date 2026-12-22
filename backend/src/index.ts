@@ -7,6 +7,7 @@ import registerRouter from "./routes/register";
 import adminPosts from "./routes/adminPosts";
 import adminCategories from "./routes/adminCategories"
 import cors from "cors"
+import uploadRouter from "./routes/upload";
 
 const app = express();
 app.use(express.json());
@@ -19,6 +20,7 @@ app.use("/auth", loginRouter)
 app.use("/auth", registerRouter)
 app.use("/admin/posts", adminPosts)
 app.use("/admin/category", adminCategories)
+app.use("/uploads", uploadRouter)
 
 app.get("/health", (req, res) => {
   res.json({ status: "ok" });
@@ -30,7 +32,7 @@ app.get("/v", (req, res) => {
 
 
 
-const port = process.env.PORT ?? 3000;
+const port = process.env.PORT ?? 4000;
 
 app.listen(port, () => {
   console.log(`Server running on port ${port}`);

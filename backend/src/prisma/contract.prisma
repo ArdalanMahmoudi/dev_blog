@@ -33,3 +33,17 @@ model Category {
   slug  String @unique
   posts Post[]
 }
+
+model Tag {
+  id    Int    @id @default(autoincrement())
+  name  String
+  slug  String @unique
+}
+
+model PostsOnTags {
+  post Post @relation(fields: [postId], references: [id])
+  postId Int
+  tag Tag @relation(fields: [tagId], references: [id])
+  tagId Int
+  @@id([postId,tagId])
+}

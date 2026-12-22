@@ -10,6 +10,7 @@ import {
 } from "../queries/adminCategories";
 import { validate } from "../middlewares/validateMiddleware";
 import { createCategorySchema, updateCategorySchema } from "../schema";
+import slugify from "slugify";
 
 const router = Router();
 
@@ -35,7 +36,12 @@ router.get("/:id", async (req, res) => {
 });
 
 router.post("/", validate(createCategorySchema), async (req, res) => {
-  const { name, slug } = req.body;
+  const { name } = req.body;
+  const slug = slugify(name, {
+    lower: true,
+    strict: true,
+    trim: true,
+  });
   try {
     const result = await createCategory({ name, slug });
     res.status(201).json({ message: "create new category", data: result });
@@ -50,9 +56,9 @@ router.post("/", validate(createCategorySchema), async (req, res) => {
 
 router.patch("/:id", validate(updateCategorySchema), async (req, res) => {
   const id = Number(req.params.id);
-  const { name, slug } = req.body;
+  const { name } = req.body;
   try {
-    const result = await updateCategory(id, { name, slug });
+    const result = await updateCategory(id, name);
     if (!result) {
       res.status(404).json({ error: "Category not found!" });
       return;

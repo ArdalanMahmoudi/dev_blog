@@ -10,6 +10,7 @@ import {
 } from "../queries/adminPosts";
 import { validate } from "../middlewares/validateMiddleware";
 import { createPostSchema, updatePostSchema } from "../schema";
+import slugify from "slugify";
 
 const router = Router();
 
@@ -31,7 +32,13 @@ router.get("/:id", async (req, res) => {
 });
 
 router.post("/", validate(createPostSchema), async (req, res) => {
-  const { title, slug, categoryId, content, excerpt, published,coverImage } = req.body;
+  const { title, categoryId, content, excerpt, published, coverImage } =
+    req.body;
+  const slug = slugify(title, {
+    lower: true,
+    strict: true,
+    trim: true,
+  });
 
   try {
     const result = await createPost({
@@ -46,11 +53,11 @@ router.post("/", validate(createPostSchema), async (req, res) => {
     });
     res.status(201).json({ message: "Create New Post", data: result });
   } catch (error: any) {
-    if (error.sqlState === "23505") {
+    if (error.sqlState === "P2002") {
       res.status(409).json({ error: "already slug exist" });
       return;
     }
-    if (error.sqlState === "23503") {
+    if (error.sqlState === "P2003") {
       res.status(409).json({ error: "ctegory not found" });
       return;
     }
@@ -71,16 +78,18 @@ router.delete("/:id", async (req, res) => {
 router.patch("/:id", validate(updatePostSchema), async (req, res) => {
   const id = Number(req.params.id);
 
-  const { title, slug, content, excerpt, categoryId, published, coverImage } = req.body;
+  const { title, content, excerpt, categoryId, published, coverImage, slug } =
+    req.body;
+
 
   const result = await updatePost(id, {
     title,
-    slug,
     content,
     excerpt,
     categoryId,
     coverImage,
     published,
+    slug
   });
   if (!result) {
     res.status(404).json({ error: "Post not found" });
