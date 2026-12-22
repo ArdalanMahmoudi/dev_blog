@@ -39,6 +39,12 @@ export const updatePostSchema = z.object({
   categoryId: z.coerce.number().int().positive(),
   published: z.boolean().optional(),
   coverImage: z.url().optional(),
+  tags:z.array(
+    z.object({
+      id:z.number().optional,
+      name:z.string().trim().min(1)
+    })
+  ).default([]).optional()
 });
 
 // ------------Admin-Category------------
