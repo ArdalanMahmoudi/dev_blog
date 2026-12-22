@@ -34,6 +34,7 @@ export async function createPost(input: NewPost) {
     authorId: input.authorId,
     coverImage:input.coverImage,
     published,
+  
     ...(input.excerpt !== undefined && { excerpt: input.excerpt }),
     ...(published && { publishedAt: new Date() }),
   });

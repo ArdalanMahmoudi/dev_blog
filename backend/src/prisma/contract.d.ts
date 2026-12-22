@@ -331,7 +331,8 @@ export namespace Models {
     updatedAt: FieldOutputTypes['public']['Post']['updatedAt'];
     author: public_User;
     category: public_Category;
-    readonly [RelationKeys]?: 'author' | 'category';
+    tags: public_PostsOnTags[];
+    readonly [RelationKeys]?: 'author' | 'category' | 'tags';
   };
   export type public_PostsOnTags = {
     postId: FieldOutputTypes['public']['PostsOnTags']['postId'];
@@ -344,7 +345,8 @@ export namespace Models {
     id: FieldOutputTypes['public']['Tag']['id'];
     name: FieldOutputTypes['public']['Tag']['name'];
     slug: FieldOutputTypes['public']['Tag']['slug'];
-    readonly [RelationKeys]?: never;
+    posts: public_PostsOnTags[];
+    readonly [RelationKeys]?: 'posts';
   };
   export type public_User = {
     createdAt: FieldOutputTypes['public']['User']['createdAt'];
@@ -843,6 +845,17 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['id'];
                 };
               };
+              readonly tags: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'PostsOnTags';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['postId'];
+                };
+              };
             };
             readonly storage: {
               readonly table: 'Post';
@@ -918,7 +931,19 @@ type ContractBase = Omit<
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
             };
-            readonly relations: Record<string, never>;
+            readonly relations: {
+              readonly posts: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'PostsOnTags';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['tagId'];
+                };
+              };
+            };
             readonly storage: {
               readonly table: 'Tag';
               readonly namespaceId: 'public';

@@ -23,6 +23,7 @@ model Post {
   authorId    Int
   category    Category            @relation(fields: [categoryId], references: [id])
   categoryId  Int
+  tags PostsOnTags[]
   createdAt   DateTime            @default(now()) @onCreate(now())
   updatedAt   temporal.UpdatedAt
 }
@@ -38,6 +39,7 @@ model Tag {
   id    Int    @id @default(autoincrement())
   name  String
   slug  String @unique
+  posts PostsOnTags[]
 }
 
 model PostsOnTags {
