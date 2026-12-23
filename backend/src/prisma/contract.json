@@ -659,6 +659,7 @@
                   "index": {
                     "name": "Post_authorId_idx_e47547ed"
                   },
+                  "onDelete": "restrict",
                   "source": {
                     "columns": [
                       "authorId"
@@ -678,6 +679,7 @@
                   "index": {
                     "name": "Post_categoryId_idx_15c304f2"
                   },
+                  "onDelete": "restrict",
                   "source": {
                     "columns": [
                       "categoryId"
@@ -743,6 +745,7 @@
                   "index": {
                     "name": "PostsOnTags_postId_idx_a7a72715"
                   },
+                  "onDelete": "cascade",
                   "source": {
                     "columns": [
                       "postId"
@@ -762,6 +765,7 @@
                   "index": {
                     "name": "PostsOnTags_tagId_idx_86854244"
                   },
+                  "onDelete": "cascade",
                   "source": {
                     "columns": [
                       "tagId"
@@ -928,7 +932,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "35ecf3db65c2cf06978729dafec797bbfe81b8998c7e413f81a3b9f991fa964b"
+    "storageHash": "4f79beee3b5b2c45bdc0066f0c6a59ad6770a7d8868778f28ea12409688261f5"
   },
   "execution": {
     "executionHash": "4282d15b5387558670c59e0c5765bed233316c30acb0b6028bf1aebd9e49896d",

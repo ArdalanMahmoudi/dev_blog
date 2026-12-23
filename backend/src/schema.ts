@@ -26,6 +26,11 @@ export const createPostSchema = z.object({
   published: z.boolean().optional(),
   categoryId: z.coerce.number().int().positive(),
   coverImage: z.url(),
+  tags:z.array(
+    z.object({
+      name:z.string().trim().min(1).max(40)
+    })
+  ).max(10).default([])
 });
 
 export const updatePostSchema = z.object({
@@ -41,7 +46,7 @@ export const updatePostSchema = z.object({
   coverImage: z.url().optional(),
   tags:z.array(
     z.object({
-      id:z.number().optional,
+      id:z.number().int().positive().optional(),
       name:z.string().trim().min(1)
     })
   ).default([]).optional()

@@ -32,7 +32,7 @@ router.get("/:id", async (req, res) => {
 });
 
 router.post("/", validate(createPostSchema), async (req, res) => {
-  const { title, categoryId, content, excerpt, published, coverImage } =
+  const { title, categoryId, content, excerpt, published, coverImage, tags} =
     req.body;
   const slug = slugify(title, {
     lower: true,
@@ -50,6 +50,7 @@ router.post("/", validate(createPostSchema), async (req, res) => {
       published,
       coverImage,
       authorId: Number(res.locals.userId),
+      tags
     });
     res.status(201).json({ message: "Create New Post", data: result });
   } catch (error: any) {
@@ -78,7 +79,7 @@ router.delete("/:id", async (req, res) => {
 router.patch("/:id", validate(updatePostSchema), async (req, res) => {
   const id = Number(req.params.id);
 
-  const { title, content, excerpt, categoryId, published, coverImage, slug } =
+  const { title, content, excerpt, categoryId, published, coverImage, slug, tags } =
     req.body;
 
 
@@ -89,7 +90,8 @@ router.patch("/:id", validate(updatePostSchema), async (req, res) => {
     categoryId,
     coverImage,
     published,
-    slug
+    slug,
+    tags
   });
   if (!result) {
     res.status(404).json({ error: "Post not found" });

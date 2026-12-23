@@ -20,33 +20,44 @@ type UpdatePost = z.infer<typeof updatePostSchema>;
 export async function listAllPosts() {
   return await db.orm.public.Post.orderBy((p) => p.createdAt.desc())
     .include("category")
+    .include("tags")
     .all();
 }
 
 export async function findPostById(id: number) {
-  return await db.orm.public.Post.where({ id }).first();
+  return await db.orm.public.Post.where({ id }).include("tags").first();
 }
 
 export async function createPost(input: NewPost) {
-  const published = input.published ?? false;
+  return await db.transaction(async (tx) => {
+    const published = input.published ?? false;
 
-  return await db.orm.public.Post.create({
-    title: input.title,
-    slug: input.slug,
-    categoryId: input.categoryId,
-    content: input.content,
-    authorId: input.authorId,
-    coverImage: input.coverImage,
-    published,
-    tags: (t) =>
-      t.create(
-        input.tags.map((r) => ({
-          name: r.name,
-          slug: slugify(r.name),
-        })),
-      ),
-    ...(input.excerpt !== undefined && { excerpt: input.excerpt }),
-    ...(published && { publishedAt: new Date() }),
+    const tags: { slug: string; id: number; name: string }[] = [];
+
+    for (const { name } of [...new Set(input.tags)]) {
+      const tag = await tx.orm.public.Tag.upsert({
+        create: {
+          name,
+          slug: slugify(name),
+        }, // newTag
+        update: {}, // existingTag
+        conflictOn: { name },
+      });
+      tags.push(tag);
+    }
+
+    return await tx.orm.public.Post.create({
+      title: input.title,
+      slug: input.slug,
+      categoryId: input.categoryId,
+      content: input.content,
+      authorId: input.authorId,
+      coverImage: input.coverImage,
+      published,
+      tags: (t) => t.connect(tags.map((t) => ({ id: t.id }))),
+      ...(input.excerpt !== undefined && { excerpt: input.excerpt }),
+      ...(published && { publishedAt: new Date() }),
+    });
   });
 }
 

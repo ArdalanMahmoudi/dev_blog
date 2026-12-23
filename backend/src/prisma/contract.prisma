@@ -19,9 +19,9 @@ model Post {
   excerpt     String?
   published   Boolean             @default(false)
   publishedAt temporal.CreatedAt?
-  author      User                @relation(fields: [authorId], references: [id])
+  author      User                @relation(fields: [authorId], references: [id], onDelete: Restrict)
   authorId    Int
-  category    Category            @relation(fields: [categoryId], references: [id])
+  category    Category            @relation(fields: [categoryId], references: [id], onDelete: Restrict)
   categoryId  Int
   tags Tag[]
   createdAt   DateTime            @default(now()) @onCreate(now())
@@ -43,9 +43,9 @@ model Tag {
 }
 
 model PostsOnTags {
-  post Post @relation(fields: [postId], references: [id])
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
   postId Int
-  tag Tag @relation(fields: [tagId], references: [id])
+  tag Tag @relation(fields: [tagId], references: [id], onDelete: Cascade)
   tagId Int
   @@id([postId,tagId])
 }
