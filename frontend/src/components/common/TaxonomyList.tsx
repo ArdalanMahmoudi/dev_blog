@@ -1,10 +1,10 @@
 import { PaginationDemo } from "@/components/common/Pagination";
 import EmptyPosts from "@/components/common/EmptyPosts";
-import PostCard from "./PostCard";
-import { getCategoryPosts } from "@/lib/api/admin";
+import PostCard from "../../app/(public)/categories/_components/PostCard";
+import { getCategoryPosts, getTagPosts } from "@/lib/api/public";
 
 const LIMIT = 10;
-async function CategoriesList({ params, searchParams }) {
+async function TaxonomyList({ params, searchParams, type }:{type:'category' | 'tag',params:Promise<{slug:string}>, searchParams:Promise<{page?:string, limit?:string}>}) {
   const { slug } = await params;
   const { page, limit } = await searchParams;
 
@@ -12,9 +12,8 @@ async function CategoriesList({ params, searchParams }) {
   const pageNumber =
     Number.isInteger(parsedNumber) && parsedNumber >= 1 ? parsedNumber : 1;
 
-  const posts = await getCategoryPosts(slug, pageNumber, limit ?? LIMIT);
+  const posts = type === 'category' ? await getCategoryPosts(slug, pageNumber, limit ?? LIMIT) : await getTagPosts(slug, pageNumber, limit ?? LIMIT);
   const totalPage = Math.ceil(posts.total / (limit ?? LIMIT));
-  console.log(posts.total);
 
   return (
     <div className="col-span-12 lg:col-span-8 ">
@@ -34,4 +33,4 @@ async function CategoriesList({ params, searchParams }) {
   );
 }
 
-export default CategoriesList;
+export default TaxonomyList;

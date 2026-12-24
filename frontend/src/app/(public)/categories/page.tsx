@@ -1,7 +1,7 @@
 import MainContent from '@/components/layout/MainContent'
 import React from 'react'
-import CategoryCard from './_components/CategoryCard'
-import { getCategories } from '@/lib/api/admin'
+import TaxnomyCard from '../../../components/common/TaxonomyCard'
+import { getCategories } from '@/lib/api/public'
 
 
 async function CategoriesPage() {
@@ -15,7 +15,7 @@ async function CategoriesPage() {
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map(c => (
-            <CategoryCard key={c.id} category={c}/>
+            <TaxnomyCard key={c.id} item={c} type='category'/>
           ))}
         </div>
       </MainContent>

@@ -1,3 +1,4 @@
+"use server"
 import { getAccessToken } from "../auth";
 
 const methods = ["GET", "POST", "PUT", "PATCH", "DELETE"] as const;

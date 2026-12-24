@@ -1,7 +1,7 @@
 import AdminPostform from "@/components/admin/admin-postform";
 import PostDetails from "@/components/admin/post-details";
 import { Button } from "@/components/ui/button";
-import { getCategories } from "@/lib/api/admin";
+import { getCategories } from "@/lib/api/public";
 
 
 async function NewPostPage() {

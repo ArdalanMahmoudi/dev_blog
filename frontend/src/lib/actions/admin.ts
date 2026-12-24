@@ -1,12 +1,12 @@
 "use server";
 import { CreatePostValues, UpdatePostValues } from "@/types";
 import { updateTag } from "next/cache";
-import { authenticatedFetch } from "../api/client";
+import { authenticatedFetch } from "../api/server";
 
 type HandlerPostResult = { success: true } | { success: false; error: string };
 
 export async function createPost(
-  data: Omit<CreatePostValues, "coverImage"> & {
+  data: Omit<CreatePostValues, "coverImage" | "tagsInput"> & {
     coverImage: string;
     published: boolean;
   },
@@ -29,7 +29,7 @@ export async function createPost(
 }
 
 export async function updatePost(
-  data: Omit<UpdatePostValues, "coverImage"> & {
+  data: Omit<UpdatePostValues, "coverImage" | "tagsInput"> & {
     coverImage: string;
     published: boolean;
   },

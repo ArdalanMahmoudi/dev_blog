@@ -42,7 +42,7 @@ export function InputInlineStart({
         </FieldLabel>
         <InputGroup
           hidden={props.hidden}
-          className={`${classNameField ? classNameField : "bg-white min-h-10.5"} rounded-none text-base leading-6  w-full flex items-center transition-all duration-100 ease-in border border-border`}
+          className={`${classNameField ? classNameField : "bg-white min-h-10.5"} text-base leading-6  w-full flex items-center transition-all duration-100 ease-in border border-border`}
         >
           <InputGroupInput
             id={props.id}

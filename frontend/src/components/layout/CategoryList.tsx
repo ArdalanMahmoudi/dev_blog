@@ -1,4 +1,4 @@
-import { getCategories } from "@/lib/api/admin";
+import { getCategories } from "@/lib/api/public";
 import { Category } from "@/types";
 import Link from "next/link";
 import { notFound } from "next/navigation";

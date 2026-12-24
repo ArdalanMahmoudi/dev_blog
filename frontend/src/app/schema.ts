@@ -22,6 +22,12 @@ export const createPostSchema = z.object({
     .refine((f) => f.size <= 2_000_000, {
       error: "Max 2MB",
     }),
+     tags:z.array(
+    z.object({
+      name:z.string().trim().min(1).max(40)
+    })
+  ).max(10).default([]),
+  tagsInput: z.string().max(40).default(""),
 });
 
 export const updatePostSchema = z.object({
@@ -41,6 +47,14 @@ export const updatePostSchema = z.object({
       message: "The image address is not valid.",
     }),
   ]),
+  tags: z
+    .array(
+      z.object({
+        id: z.number().int().positive().optional(),
+        name: z.string().trim().min(1).max(40),
+      }),
+    )
+    .max(10)
+    .default([]),
+    tagsInput: z.string().max(40).default(""),
 });
-
-

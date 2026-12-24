@@ -1,6 +1,6 @@
 import { PaginationDemo } from "@/components/common/Pagination";
 import PostCard from "@/components/common/PostCard";
-import { getPosts } from "@/lib/api/admin";
+import { getPosts } from "@/lib/api/public";
 import { Paginated, Post } from "@/types";
 import { notFound } from "next/navigation";
 

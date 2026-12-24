@@ -7,6 +7,12 @@ export type Category = {
   slug: string;
   count?: string;
 };
+export type Tag = {
+  id: number;
+  name: string;
+  slug: string;
+  count?: string
+};
 
 export type Post = {
   id: number;
@@ -19,6 +25,7 @@ export type Post = {
   publishedAt: string | null;
   category: Category;
   author: { name: string | null };
+  tags:Tag[]
 };
 
 export type User = {
@@ -41,7 +48,7 @@ export type HeroSilder = Pick<
 
 export type PostCardProp = Pick<
   Post,
-  "slug" | "title" | "coverImage" | "publishedAt" | "author"
+  "slug" | "title" | "coverImage" | "publishedAt" | "author" 
 >;
 
 export type RegisterFormValues = z.infer<typeof registerSchema>;

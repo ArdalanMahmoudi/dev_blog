@@ -1,9 +1,9 @@
 import MainContent from "@/components/layout/MainContent";
-import CategoriesList from "../_components/CategoriesList";
 import { Suspense } from "react";
-import CategoryFilter from "../_components/CategoryFilter";
+import TaxonomyFilter from "../../../../components/common/ TaxonomyFilter";
 import CategorySelectSkeleton from "../_components/CategorySelectSkeleton";
 import { PostCardSkeleton } from "../_components/PostCardSkeleton";
+import TaxonomyList from "../../../../components/common/TaxonomyList";
 
 async function CategoriesPage({ params, searchParams }) {
   return (
@@ -12,12 +12,12 @@ async function CategoriesPage({ params, searchParams }) {
         {/* Filter */}
         <div className="flex items-center justify-between mb-6">
           <Suspense fallback={<CategorySelectSkeleton />}>
-            <CategoryFilter params={params} />
+            <TaxonomyFilter type="category" params={params} />
           </Suspense>
         </div>
         {/* Category-List */}
         <Suspense fallback={<PostCardSkeleton/>}>
-          <CategoriesList params={params} searchParams={searchParams} />
+          <TaxonomyList type="category" params={params} searchParams={searchParams} />
         </Suspense>
       </MainContent>
     </main>

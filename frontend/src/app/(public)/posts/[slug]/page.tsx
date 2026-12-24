@@ -7,7 +7,7 @@ import { Post } from "@/types";
 import { FormComment } from "./_components/CommentForm";
 import MainContent from "@/components/layout/MainContent";
 import CommentList from "./_components/CommentList";
-import { getPostBySlug } from "@/lib/api/admin";
+import { getPostBySlug } from "@/lib/api/public";
 
 async function PostPage({ params }) {
   const { slug } = await params;
@@ -64,6 +64,13 @@ async function PostPage({ params }) {
         {/* content */}
         <div className="md:mt-8 prose lg:prose-xl dark:prose-invert flex flex-col font-mono text-lg text-muted-foreground gap-4">
           <ReactMarkdown>{post.content}</ReactMarkdown>
+        </div>
+        {/* Tags */}
+        <div className="flex items-center font-mono">
+          <p className="text-lg text-muted-foreground me-3">Tags:</p>
+          {post.tags.map(t => (
+            <Link key={t.id} href={`/tags/${t.slug}`} className="text-purple-600 mx-1">#{t.name}</Link>
+          ))}
         </div>
 
         {/* comments */}

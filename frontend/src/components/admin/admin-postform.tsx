@@ -29,26 +29,31 @@ function AdminPostform({ categories, post, mode }: AdminPostformProps) {
       content: post?.content ?? "",
       categoryId: post?.categoryId ? String(post?.categoryId) : "",
       coverImage: post?.coverImage ?? undefined,
+      tags:post?.tags ?? [],
+      tagsInput:""
     },
   });
 
   const onSubmit = async (data: UpdatePostValues, published: boolean) => {
+   
+    const {tagsInput, ...postData}=  data
     let uploadImageUrl: string | null = null;
     try {
       const urlImage =
-        data.coverImage instanceof File
-          ? (uploadImageUrl = await uploadCover(data.coverImage))
-          : data.coverImage; // if cover type === file => upload ; else type coevr === string -> cover;
+        postData.coverImage instanceof File
+          ? (uploadImageUrl = await uploadCover(postData.coverImage))
+          : postData.coverImage; // if cover type === file => upload ; else type coevr === string -> cover;
 
       const result =
         mode === "create"
           ? await createPost({
-              ...data,
+              ...postData,
               coverImage: urlImage,
               published,
+              tags:postData.tags.map((t) => ({name:t.name}))
             })
           : await updatePost(
-              { ...data, coverImage: urlImage, published },
+              { ...postData, coverImage: urlImage, published },
               post.id,
             );
 
