@@ -8,6 +8,7 @@ import adminPosts from "./routes/adminPosts";
 import adminCategories from "./routes/adminCategories"
 import cors from "cors"
 import uploadRouter from "./routes/upload";
+import tagsRouter from "./routes/tags";
 
 const app = express();
 app.use(express.json());
@@ -16,6 +17,7 @@ app.use(cors({
 }))
 app.use("/posts", postsRouter)
 app.use("/categories", categoriesRouter)
+app.use("/tags", tagsRouter)
 app.use("/auth", loginRouter)
 app.use("/auth", registerRouter)
 app.use("/admin/posts", adminPosts)

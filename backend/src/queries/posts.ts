@@ -15,6 +15,24 @@ export async function listPublishedPosts(
     .include("author", (author) => author.select("name"))
     .all();
 }
+export async function listPublishedPostsByTag(
+  page: number,
+  limit: number,
+  tagId: number,
+) {
+  const offset = (page - 1) * limit;
+  return await db.orm.public.Post.where({ published: true })
+    .where((p) => p.tags.some((t) => t.id.eq(tagId)))
+    .orderBy((p) => p.publishedAt.desc())
+    .limit(limit)
+    .offset(offset)
+    .include("category")
+    .include("tags", (tag) => tag.select("name", "slug"))
+    .include("author", (author) => author.select("name"))
+    .all();
+
+
+}
 
 export async function countPublishedPosts() {
   return await db.orm.public.Post.where({ published: true }).aggregate((a) => ({
