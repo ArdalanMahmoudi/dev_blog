@@ -12,8 +12,7 @@ function TaxonomyCard({ item, type }: TaxonomyCardProps) {
       ? `/categories/${item.slug}`
       : `/tags/${item.slug}`;
 
-  const count =
-    type === "category" ? item.count : item.count;
+  const count =item.count;
 
   return (
     <Link

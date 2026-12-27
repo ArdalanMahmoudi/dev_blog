@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
-function PostCard({ post }: { post: PostCardProp }) {
+function HorizontalTaxonomyCard({ post }: { post: PostCardProp }) {
   return (
     <Link
       href={`/posts/${post.slug}`}
@@ -53,4 +53,4 @@ function PostCard({ post }: { post: PostCardProp }) {
   );
 }
 
-export default PostCard;
+export default HorizontalTaxonomyCard;

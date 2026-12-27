@@ -35,7 +35,7 @@ function PostDetails({
   const errorList = Object.entries(errors).map(([field, message]) => ({
     field,
     message: message.message,
-  }));
+  })); // obj {"title", {message...}} -> array
 
   const handleAddTag = () => {
     const name = getValues("tagsInput").trim();
@@ -119,7 +119,7 @@ function PostDetails({
               }
             }}
             icon={<Kbd> ↵ Enter</Kbd>}
-            error={errors.tagsInput?.message}
+            error={errors.tags?.message}
           />
 
           <Button
