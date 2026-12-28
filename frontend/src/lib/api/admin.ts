@@ -1,6 +1,6 @@
+"use server"
 import { authenticatedFetch } from "./server";
-
-
+import { cacheLife, cacheTag } from "next/cache";
 
 export async function getPostsAdmin() {
   try {
@@ -77,6 +77,29 @@ export async function getCategoryById(catId: string) {
     return {
       success: false,
       error: "Unable to load admin post",
+    };
+  }
+}
+
+export async function getUsersAdmin(page:number, limit:number) {
+  try {
+    const res = await authenticatedFetch(`admin/users?page=${page}&limit=${limit}`, "GET");
+    if (!res.ok) {
+      return {
+        success: false,
+        error: `Failed to fetch admin users: ${res.status}`,
+      };
+    }
+    const users = await res.json();
+    return {
+      success: true,
+      data: users.data,
+      total:users.total
+    };
+  } catch (error) {
+    return {
+      success: false,
+      error: `Unable to load admin user ${error}`,
     };
   }
 }

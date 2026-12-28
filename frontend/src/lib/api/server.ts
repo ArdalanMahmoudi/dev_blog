@@ -1,4 +1,4 @@
-"use server"
+import "server-only";
 import { getAccessToken } from "../auth";
 
 const methods = ["GET", "POST", "PUT", "PATCH", "DELETE"] as const;

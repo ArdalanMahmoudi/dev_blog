@@ -1,7 +1,7 @@
 import CategoryTable from "@/components/admin/category-table";
 import { Button } from "@/components/ui/button";
 import { getCategoriesAdmin } from "@/lib/api/admin";
-import { ArrowRight, PlusIcon } from "lucide-react";
+import { PlusIcon } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 

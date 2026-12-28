@@ -6,8 +6,6 @@ import { notFound } from "next/navigation";
 
 const LIMIT = 4;
 async function PostList({ searchParams }) {
-
-  
   const {page, limit} = await searchParams;
   const parsedNumber = Number(page);
   const pageNumber =

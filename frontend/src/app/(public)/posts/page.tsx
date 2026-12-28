@@ -6,9 +6,8 @@ import { Suspense } from "react";
 
 async function PostsPage({ searchParams }) {
 
-
   return (
-    <main>
+    <div>
       <SiteSection>
         {/* section-title */}
         <div className="px-3.5">
@@ -22,7 +21,7 @@ async function PostsPage({ searchParams }) {
         {/* PostList */}
         <PostList searchParams={searchParams} />
       </MainContent>
-    </main>
+    </div>
   );
 }
 
