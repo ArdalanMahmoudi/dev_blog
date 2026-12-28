@@ -9,6 +9,7 @@ import adminCategories from "./routes/adminCategories"
 import cors from "cors"
 import uploadRouter from "./routes/upload";
 import tagsRouter from "./routes/tags";
+import adminUsersRouter from "./routes/adminUsers";
 
 const app = express();
 app.use(express.json());
@@ -22,6 +23,7 @@ app.use("/auth", loginRouter)
 app.use("/auth", registerRouter)
 app.use("/admin/posts", adminPosts)
 app.use("/admin/category", adminCategories)
+app.use("/admin/users", adminUsersRouter)
 app.use("/uploads", uploadRouter)
 
 app.get("/health", (req, res) => {

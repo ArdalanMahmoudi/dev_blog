@@ -4,12 +4,12 @@ import {
   getPublishedPostBySlug,
   listPublishedPosts,
 } from "../queries/posts";
-import { listPostQuerySchema } from "../schema";
+import { paginatedQuerySchema } from "../schema";
 
 const router = Router();
 
 router.get("/", async (req, res) => {
-  const parsed = listPostQuerySchema.safeParse(req.query);
+  const parsed = paginatedQuerySchema.safeParse(req.query);
   if (!parsed.success) {
     res.status(400).json({ error: "invalid query" });
     return;

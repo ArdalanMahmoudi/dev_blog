@@ -130,3 +130,4 @@ export async function updatePost(id: number, input: UpdatePost) {
     });
   });
 }
+

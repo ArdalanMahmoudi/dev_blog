@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { countPublishedPostsInTag, getTagsBySlug, listTags } from "../queries/tags";
-import { listPostQuerySchema } from "../schema";
+import { paginatedQuerySchema } from "../schema";
 import { listPublishedPostsByTag } from "../queries/posts";
 
 const router = Router();
@@ -10,7 +10,7 @@ router.get("/", async (req, res) => {
   res.json(tags);
 });
 router.get("/:slug", async (req, res) => {
-  const parsed = listPostQuerySchema.safeParse(req.query);
+  const parsed = paginatedQuerySchema.safeParse(req.query);
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.issues });
     return;

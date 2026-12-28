@@ -12,7 +12,7 @@ export const verifyUserSchema = z.object({
 });
 
 // ------------Posts---------------
-export const listPostQuerySchema = z.object({
+export const paginatedQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(50).default(10),
 });
