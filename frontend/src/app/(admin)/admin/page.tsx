@@ -9,8 +9,12 @@ import {
   FileEdit,
   FolderOpen,
 } from "lucide-react";
+import { getAccessToken } from "@/lib/auth";
 
-function DashboardPage() {
+async function DashboardPage() {
+  const cookie = await getAccessToken()
+  console.log("cookie", cookie);
+  
   return (
     <div className="space-y-6 py-5 md:py-6">
 

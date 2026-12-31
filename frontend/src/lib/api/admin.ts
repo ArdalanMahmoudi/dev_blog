@@ -1,8 +1,10 @@
-"use server"
+"use server";
+import { requireAdmin } from "../dal";
 import { authenticatedFetch } from "./server";
-import { cacheLife, cacheTag } from "next/cache";
+
 
 export async function getPostsAdmin() {
+  await requireAdmin();
   try {
     const res = await authenticatedFetch("admin/posts", "GET");
     if (!res.ok) {
@@ -23,6 +25,7 @@ export async function getPostsAdmin() {
 }
 
 export async function getPostAdminById(postId: string) {
+  await requireAdmin();
   try {
     const id = Number(postId);
     const res = await authenticatedFetch(`admin/posts/${id}`, "GET");
@@ -43,6 +46,7 @@ export async function getPostAdminById(postId: string) {
 }
 
 export async function getCategoriesAdmin() {
+  await requireAdmin();
   try {
     const res = await authenticatedFetch("admin/category", "GET");
     if (!res.ok) {
@@ -62,6 +66,7 @@ export async function getCategoriesAdmin() {
 }
 
 export async function getCategoryById(catId: string) {
+  await requireAdmin();
   try {
     const id = Number(catId);
     const res = await authenticatedFetch(`admin/category/${id}`, "GET");
@@ -81,9 +86,13 @@ export async function getCategoryById(catId: string) {
   }
 }
 
-export async function getUsersAdmin(page:number, limit:number) {
+export async function getUsersAdmin(page: number, limit: number) {
+  await requireAdmin();
   try {
-    const res = await authenticatedFetch(`admin/users?page=${page}&limit=${limit}`, "GET");
+    const res = await authenticatedFetch(
+      `admin/users?page=${page}&limit=${limit}`,
+      "GET",
+    );
     if (!res.ok) {
       return {
         success: false,
@@ -94,7 +103,7 @@ export async function getUsersAdmin(page:number, limit:number) {
     return {
       success: true,
       data: users.data,
-      total:users.total
+      total: users.total,
     };
   } catch (error) {
     return {

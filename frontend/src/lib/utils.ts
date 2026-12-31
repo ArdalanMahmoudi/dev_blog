@@ -10,7 +10,7 @@ export function formatDate(date: string | null) {
   });
 }
 
-const LIMIT = 5;
+const LIMIT = 1;
 export function parsedInputsPagination(
   page : number,
   limit : number,

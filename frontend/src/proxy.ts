@@ -1,30 +1,35 @@
-import { NextRequest, NextResponse } from "next/server";
-import { jwtVerify } from "jose";
+import { NextResponse, type NextRequest } from "next/server";
 
 export async function proxy(request: NextRequest) {
-  // const token = request.cookies.get("access_token")?.value;
+  const access = request.cookies.get("access_token")?.value;
+  const refresh = request.cookies.get("refresh_token")?.value;
+  if (access || !refresh) return NextResponse.next();
 
-  // if (!token) {
-  //   return NextResponse.redirect(new URL("/login", request.url));
-  // }
+  const res = await fetch(`${process.env.API_URL}/auth/refresh`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ refreshToken: refresh }),
+    cache: "no-store",
+  }).catch(() => null);
+  if (!res?.ok) return NextResponse.next();
 
-  // try {
-  //   const secret = new TextEncoder().encode(process.env.JWT_SECRET);
+  const { accessToken, refreshToken } = await res.json();
 
-  //   const { payload } = await jwtVerify(token, secret, {
-  //     algorithms: ["HS256"],
-  //   });
+  request.cookies.set("access_token", accessToken);
+  request.cookies.set("refresh_token", refreshToken);
+  const response = NextResponse.next({ request: { headers: request.headers } });
 
-  //   if (payload.role !== true) {
-  //     return NextResponse.redirect(new URL("/login", request.url));
-  //   }
-
-    return NextResponse.next();
-  // } catch {
-  //   return NextResponse.redirect(new URL("/login", request.url));
-  // }
+  const options = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax" as const,
+    path: "/",
+  };
+  response.cookies.set("access_token", accessToken, { ...options, maxAge: 60 * 14 });
+  response.cookies.set("refresh_token", refreshToken, { ...options, maxAge: 60 * 60 * 24 * 7 });
+  return response;
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico).*)"],
 };

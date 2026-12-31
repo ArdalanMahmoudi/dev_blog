@@ -35,13 +35,6 @@ async function UsersPage({searchParams}) {
            </p>
          </div>
  
-         <div className="flex items-center gap-3">
-           <Button render={<Link href="/admin/categories/new" />}>
-             <PlusIcon className="size-4" />
-             New Category
-           </Button>
-           
-         </div>
        </div>
        {/* users-table */}
        <UsersTable users={users.data} />

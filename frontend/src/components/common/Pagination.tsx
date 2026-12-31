@@ -33,18 +33,36 @@ export function PaginationDemo({
           )}
         </PaginationItem>
         <PaginationItem>
-          {Array.from({ length: totalPage }, (_, idx) => {
-            const pageNumber = idx + 1;
-            return (
-              <PaginationLink
-                key={pageNumber}
-                isActive={page === pageNumber}
-                href={`${basePath}/?page=${pageNumber}`}
-              >
-                {pageNumber}
-              </PaginationLink>
-            );
-          })}
+          {totalPage > 3 ? (
+            <>
+              {Array.from({ length: 3 }, (_, idx) => {
+                const pageNumber = idx + 1;
+                return (
+                  <PaginationLink
+                    key={pageNumber}
+                    isActive={page === pageNumber}
+                    href={`${basePath}/?page=${pageNumber}`}
+                  >
+                    {pageNumber}
+                  </PaginationLink>
+                );
+              })}
+              <span>...</span>
+            </>
+          ) : (
+            Array.from({ length: totalPage }, (_, idx) => {
+              const pageNumber = idx + 1;
+              return (
+                <PaginationLink
+                  key={pageNumber}
+                  isActive={page === pageNumber}
+                  href={`${basePath}/?page=${pageNumber}`}
+                >
+                  {pageNumber}
+                </PaginationLink>
+              );
+            })
+          )}
         </PaginationItem>
         <PaginationItem>
           {page >= totalPage ? (

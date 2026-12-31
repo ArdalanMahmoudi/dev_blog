@@ -1,10 +1,17 @@
-import React from 'react'
-import RegisterForm from './_components/RegisterForm'
+import React, { Suspense } from "react";
+import RegisterForm from "./_components/RegisterForm";
+import { redirectIfAuthenticated } from "@/lib/dal";
 
+async function GuestOnly() {
+  await redirectIfAuthenticated();
+  return <RegisterForm />;
+}
 function RegisterPage() {
   return (
-    <RegisterForm/>
-  )
+    <Suspense>
+      <GuestOnly />
+    </Suspense>
+  );
 }
 
-export default RegisterPage
+export default RegisterPage;

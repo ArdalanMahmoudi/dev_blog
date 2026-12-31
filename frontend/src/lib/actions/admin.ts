@@ -2,6 +2,7 @@
 import { CreatePostValues, UpdatePostValues } from "@/types";
 import { updateTag } from "next/cache";
 import { authenticatedFetch } from "../api/server";
+import { requireAdmin } from "../dal";
 
 type HandlerPostResult = { success: true } | { success: false; error: string };
 
@@ -11,6 +12,7 @@ export async function createPost(
     published: boolean;
   },
 ): Promise<HandlerPostResult> {
+  await requireAdmin();
   try {
     const result = await authenticatedFetch("admin/posts", "POST", {
       headers: {
@@ -35,6 +37,7 @@ export async function updatePost(
   },
   id: number,
 ): Promise<HandlerPostResult> {
+  await requireAdmin();
   try {
     const result = await authenticatedFetch(`admin/posts/${id}`, "PATCH", {
       headers: {
@@ -57,6 +60,7 @@ export async function updatePost(
 }
 
 export async function deletePost(id: number): Promise<HandlerPostResult> {
+  await requireAdmin();
   try {
     const res = await authenticatedFetch(`admin/posts/${id}`, "DELETE", {
       headers: {
@@ -77,22 +81,31 @@ export async function deletePost(id: number): Promise<HandlerPostResult> {
 }
 
 export async function uploadCover(file: File) {
-  const res = await authenticatedFetch("uploads/cover", "POST", {
-    headers: {
-      "Content-Type": file.type,
-    },
-    body: file,
-  });
+  await requireAdmin();
+  try {
+    const res = await authenticatedFetch("uploads/cover", "POST", {
+      headers: {
+        "Content-Type": file.type,
+      },
+      body: file,
+    });
 
-  if (!res.ok) {
-    throw new Error(`Failed to upload cover image ${res.status}`);
+    if (!res.ok) {
+      throw new Error(`Failed to upload cover image ${res.status}`);
+    }
+
+    const data = await res.json();
+    return data.url;
+  } catch (error) {
+    return {
+      success: false,
+      error: "Network Error",
+    };
   }
-
-  const data = await res.json();
-  return data.url;
 }
 
 export async function deleteCover(url: string) {
+  await requireAdmin();
   const res = await authenticatedFetch("uploads/cover", "DELETE", {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ url }),
@@ -104,6 +117,7 @@ export async function deleteCover(url: string) {
 }
 
 export async function createCategory(name: string): Promise<HandlerPostResult> {
+  await requireAdmin();
   try {
     const result = await authenticatedFetch("admin/category", "POST", {
       headers: {
@@ -127,6 +141,7 @@ export async function createCategory(name: string): Promise<HandlerPostResult> {
 }
 
 export async function deleteCategory(id: number) {
+  await requireAdmin();
   try {
     const res = await authenticatedFetch(`admin/category/${id}`, "DELETE", {
       headers: {
@@ -154,6 +169,7 @@ export async function deleteCategory(id: number) {
 }
 
 export async function updateCategory(id: number, name: string) {
+  await requireAdmin();
   try {
     const res = await authenticatedFetch(`admin/category/${id}`, "PATCH", {
       headers: {
