@@ -10,8 +10,10 @@ import cors from "cors"
 import uploadRouter from "./routes/upload";
 import tagsRouter from "./routes/tags";
 import adminUsersRouter from "./routes/adminUsers";
+import RefreshRouter from "./routes/refresh";
 
 const app = express();
+app.set("trust proxy", 1);
 app.use(express.json());
 app.use(cors({
   origin:"http://localhost:3000"
@@ -21,6 +23,7 @@ app.use("/categories", categoriesRouter)
 app.use("/tags", tagsRouter)
 app.use("/auth", loginRouter)
 app.use("/auth", registerRouter)
+app.use("/auth", RefreshRouter)
 app.use("/admin/posts", adminPosts)
 app.use("/admin/category", adminCategories)
 app.use("/admin/users", adminUsersRouter)

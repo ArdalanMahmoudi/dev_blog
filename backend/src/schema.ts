@@ -26,11 +26,14 @@ export const createPostSchema = z.object({
   published: z.boolean().optional(),
   categoryId: z.coerce.number().int().positive(),
   coverImage: z.url(),
-  tags:z.array(
-    z.object({
-      name:z.string().trim().min(1).max(40)
-    })
-  ).max(10).default([])
+  tags: z
+    .array(
+      z.object({
+        name: z.string().trim().min(1).max(40),
+      }),
+    )
+    .max(10)
+    .default([]),
 });
 
 export const updatePostSchema = z.object({
@@ -44,12 +47,15 @@ export const updatePostSchema = z.object({
   categoryId: z.coerce.number().int().positive(),
   published: z.boolean().optional(),
   coverImage: z.url().optional(),
-  tags:z.array(
-    z.object({
-      id:z.number().int().positive().optional(),
-      name:z.string().trim().min(1)
-    })
-  ).default([]).optional()
+  tags: z
+    .array(
+      z.object({
+        id: z.number().int().positive().optional(),
+        name: z.string().trim().min(1),
+      }),
+    )
+    .default([])
+    .optional(),
 });
 
 // ------------Admin-Category------------
@@ -76,7 +82,7 @@ export const deleteCoverImageSchema = z.object({
           const parsed = new URL(value);
           const validatePath =
             /^\/covers\/[0-9a-f-]{36}\.(jpg|jpeg|png|webp|avif)$/;
-            
+
           return (
             parsed.protocol === "https:" &&
             parsed.hostname === process.env.BLOB_HOSTNAME &&
@@ -90,4 +96,9 @@ export const deleteCoverImageSchema = z.object({
         error: "Invalid Image URL",
       },
     ),
+});
+
+// ----------refresh-token-------------
+export const refreshTokenSchema = z.object({
+  refreshToken: z.string().min(1),
 });

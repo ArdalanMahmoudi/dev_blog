@@ -385,7 +385,7 @@
                 }
               },
               "revokedAt": {
-                "nullable": false,
+                "nullable": true,
                 "type": {
                   "codecId": "pg/timestamptz-date@1",
                   "kind": "scalar",
@@ -958,7 +958,7 @@
                 "revokedAt": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
-                  "nullable": false,
+                  "nullable": true,
                   "typeParams": {
                     "precision": 3
                   }
@@ -1142,7 +1142,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "d75581765f61677b6f3aeda598e9c9e85a7db38cde7b6392f2991e72ae8eb301"
+    "storageHash": "bafdf2361e60a253fc62cc109a4f18602ec870179c36d5e7d64e7aef69748fc8"
   },
   "execution": {
     "executionHash": "f47724a43119048fa958a5ff08eef26212a737fc44aade91dfcd774fd7c07a16",
