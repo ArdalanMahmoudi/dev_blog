@@ -2,15 +2,8 @@ import type { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
 
 export function auth(req: Request, res: Response, next: NextFunction) {
-  
-  const header = req.headers.authorization;
-  if (!header || !header.startsWith("Bearer ")) {
-    res.status(401).json({ error: "Missing token!" });
-    return;
-  }
-
-  const token = header?.split(" ")[1]; // 'Bearer werhoweroighwerigh' -> ["Bearer", "werhoweroighwerigh"] -> "werhoweroighwerigh"
-  if (!token) {
+  const [scheme, token] = req.headers.authorization?.split(" ") ?? [];
+  if (scheme !== "Bearer" || !token) {
     res.status(401).json({ error: "Missing token!" });
     return;
   }
@@ -19,8 +12,17 @@ export function auth(req: Request, res: Response, next: NextFunction) {
       algorithms: ["HS256"],
     }) as jwt.JwtPayload;
     res.locals.userId = payload.sub;
+    res.locals.isAdmin = payload.role === true;
     next();
-  } catch (error) {
+  } catch {
     res.status(401).json({ error: "Invalid or expired token!" });
   }
+}
+
+export function adminOnly(req: Request, res: Response, next: NextFunction) {
+  if (!res.locals.isAdmin) {
+    res.status(403).json({ error: "Forbidden" });
+    return;
+  }
+  next();
 }

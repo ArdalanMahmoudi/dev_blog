@@ -7,7 +7,7 @@ import { registerLimiter } from "../middlewares/rateLimiter";
 
 const router = Router();
 
-router.post("/register",validate(verifyUserSchema), async (req, res) => {
+router.post("/register",registerLimiter,validate(verifyUserSchema), async (req, res) => {
   const { email, password, name } = req.body;
   try {
     const hashedPassword = await hashPassword(password);
